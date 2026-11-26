@@ -14,5 +14,7 @@ android {
 }
 
 dependencies {
-  implementation 'com.google.android.gms:play-services-nearby:19.5.1'
+  // 19.4+ is published with Kotlin 2.4 metadata, while Expo SDK 58 uses
+  // Kotlin 2.2. Keep this compatibility pin until the Expo toolchain moves.
+  implementation 'com.google.android.gms:play-services-nearby:19.3.0'
 }
