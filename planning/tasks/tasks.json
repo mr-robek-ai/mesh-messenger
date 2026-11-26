@@ -1,0 +1,1163 @@
+{
+  "schemaVersion": 1,
+  "canonical": true,
+  "updatedAt": "2026-11-26",
+  "tasks": [
+    {
+      "id": "M0-ARCH-001",
+      "title": "Define product and architecture baseline",
+      "milestone": "M0",
+      "epic": "Architecture",
+      "description": "Create linked product, architecture, protocol, feasibility, ADR, and roadmap documents.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": [],
+      "implementationRequirements": [
+        "Mark assumptions and validation state",
+        "Keep cross-document invariants consistent"
+      ],
+      "acceptanceCriteria": [
+        "Required M0 documents and 12 ADRs exist",
+        "Critical path and platform limits are explicit"
+      ],
+      "testingRequirements": ["Manual link/consistency review"],
+      "relevantFiles": ["docs/", "planning/"],
+      "securityConsiderations": ["Security architecture is part of baseline"],
+      "knownBlockers": [],
+      "completionEvidence": ["Required document set created 2026-11-26"]
+    },
+    {
+      "id": "M0-SEC-001",
+      "title": "Create threat model and crypto decision",
+      "milestone": "M0",
+      "epic": "Security",
+      "description": "Model STRIDE threats, key boundaries, authorization, and crypto integration risks.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M0-ARCH-001"],
+      "implementationRequirements": [
+        "Separate link encryption from E2EE",
+        "Forbid homemade fallback"
+      ],
+      "acceptanceCriteria": ["Threats, controls, residuals, and limitations documented"],
+      "testingRequirements": ["Review against MVP data flows"],
+      "relevantFiles": ["docs/security/", "docs/adr/ADR-007-cryptographic-protocol.md"],
+      "securityConsiderations": ["All content security decisions"],
+      "knownBlockers": [],
+      "completionEvidence": ["STRIDE table and proposed MLS/ratchet research path recorded"]
+    },
+    {
+      "id": "M1-INFRA-001",
+      "title": "Initialize strict pnpm workspace",
+      "milestone": "M1",
+      "epic": "Foundation",
+      "description": "Create workspace, TypeScript, lint, format, tests, CI, and persistent instructions.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M0-ARCH-001"],
+      "implementationRequirements": [
+        "Strict TS",
+        "Pinned compatible versions",
+        "No unrelated workspace changes"
+      ],
+      "acceptanceCriteria": ["Repository/configuration exists", "CI runs canonical checks"],
+      "testingRequirements": ["Install and run pnpm check"],
+      "relevantFiles": [
+        "package.json",
+        "pnpm-workspace.yaml",
+        ".github/workflows/ci.yml",
+        "AGENTS.md"
+      ],
+      "securityConsiderations": ["No secrets or telemetry dependencies"],
+      "knownBlockers": [],
+      "completionEvidence": ["Workspace and CI files created"]
+    },
+    {
+      "id": "M1-INFRA-002",
+      "title": "Install and verify dependency graph",
+      "milestone": "M1",
+      "epic": "Foundation",
+      "description": "Generate lockfile and make format, lint, typecheck, tests, task validation pass.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M1-INFRA-001"],
+      "implementationRequirements": ["Use pnpm 12", "Resolve errors without weakening strictness"],
+      "acceptanceCriteria": [
+        "Frozen install is reproducible",
+        "pnpm check and task validator pass"
+      ],
+      "testingRequirements": ["pnpm check", "pnpm tasks:validate"],
+      "relevantFiles": ["pnpm-lock.yaml", "package.json"],
+      "securityConsiderations": ["Review install scripts and audit output"],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "pnpm install and Expo dependency compatibility check passed 2026-11-26",
+        "pnpm check passed: format, lint, strict typecheck, 12 tests",
+        "pnpm tasks:validate and pnpm peers check passed",
+        "Frozen install and high/critical advisory audit passed; Android Metro no-bytecode export bundled 1133 modules"
+      ]
+    },
+    {
+      "id": "M1-APP-001",
+      "title": "Implement Expo mobile shell",
+      "milestone": "M1",
+      "epic": "Application",
+      "description": "Create configurable Expo Router app with identity and diagnostics screens.",
+      "priority": "P1",
+      "status": "DONE",
+      "dependencies": ["M1-INFRA-001"],
+      "implementationRequirements": [
+        "No hardcoded commercial branding",
+        "Label insecure/simulated states"
+      ],
+      "acceptanceCriteria": [
+        "Navigation and accessible inputs/status exist",
+        "Identity is separated from display name"
+      ],
+      "testingRequirements": ["Typecheck", "Manual development-build smoke test when available"],
+      "relevantFiles": ["apps/mobile/"],
+      "securityConsiderations": ["Development identity clearly non-secure"],
+      "knownBlockers": ["Runtime smoke test needs development build"],
+      "completionEvidence": ["Identity and diagnostics routes implemented"]
+    },
+    {
+      "id": "M1-APP-002",
+      "title": "Persist development profile and add honest workspace landing",
+      "milestone": "M1",
+      "epic": "Mobile application shell",
+      "description": "Hydrate and save the explicitly unsecured development profile through Expo SecureStore and route into a workspace search landing that reports unavailable capabilities accurately.",
+      "priority": "P1",
+      "status": "DONE",
+      "dependencies": ["M1-APP-001"],
+      "implementationRequirements": [
+        "Use Expo secure randomness for development identifiers",
+        "Version and validate persisted profile data",
+        "Use selector-based Zustand state and one hydration path",
+        "Never imply that unavailable discovery or secure server creation works"
+      ],
+      "acceptanceCriteria": [
+        "Corrupt or forged hardware-backed profile state is rejected",
+        "Identity setup and workspace routes typecheck and bundle",
+        "Failed search explains that absence is not proven"
+      ],
+      "testingRequirements": [
+        "Profile parser unit tests",
+        "Strict typecheck",
+        "Android Metro export",
+        "Native SecureStore restart test remains required under M4 identity work"
+      ],
+      "relevantFiles": [
+        "apps/mobile/src/state/app-store.ts",
+        "apps/mobile/src/services/identity-storage.ts",
+        "apps/mobile/app/index.tsx",
+        "apps/mobile/app/servers.tsx"
+      ],
+      "securityConsiderations": [
+        "Stored profile contains metadata only and remains labeled development-unsecured",
+        "No private identity key exists yet",
+        "SecureStore behavior is not physically validated on this host"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Expo Crypto 58.0.9 and SecureStore 58.0.3 installed with resolved config plugin",
+        "Persisted profile parser rejects forged secure state in passing tests",
+        "Strict typecheck and Android no-bytecode Metro export pass for 1,156 modules"
+      ]
+    },
+    {
+      "id": "M2-NET-001",
+      "title": "Define transport contract",
+      "milestone": "M2",
+      "epic": "Networking",
+      "description": "Create typed transport capabilities, events, lifecycle, discovery, connection, and bytes API.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M1-INFRA-001"],
+      "implementationRequirements": [
+        "SDK-independent interface",
+        "Explicit shutdown/errors/capabilities"
+      ],
+      "acceptanceCriteria": ["Simulator implements contract", "UI does not depend on Nearby SDK"],
+      "testingRequirements": ["Strict typecheck"],
+      "relevantFiles": ["packages/networking/src/transport.ts"],
+      "securityConsiderations": ["Endpoint ID is not identity"],
+      "knownBlockers": [],
+      "completionEvidence": ["PeerTransport and exhaustive event union implemented"]
+    },
+    {
+      "id": "M2-NET-002",
+      "title": "Implement deterministic simulated transport",
+      "milestone": "M2",
+      "epic": "Networking",
+      "description": "Model peers, links, advertising, discovery, connections, latency, duplication, and bytes.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M2-NET-001"],
+      "implementationRequirements": [
+        "Injected manual clock",
+        "Deterministic ordering",
+        "Payload bounds"
+      ],
+      "acceptanceCriteria": [
+        "Two peers discover/connect/exchange both directions",
+        "Link loss disconnects"
+      ],
+      "testingRequirements": ["Automated simulator tests"],
+      "relevantFiles": ["packages/networking/", "packages/testing/"],
+      "securityConsiderations": ["Simulator never presented as radio/E2EE"],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Simulator discovery/connection/duplex/link-loss tests passed in pnpm test 2026-11-26"
+      ]
+    },
+    {
+      "id": "M2-NET-003",
+      "title": "Build Android Nearby transport PoC",
+      "milestone": "M2",
+      "epic": "Native networking",
+      "description": "Compile module and validate advertise/discover/explicit connect/duplex synthetic bytes.",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "dependencies": ["M1-INFRA-002", "M2-NET-001"],
+      "implementationRequirements": [
+        "Nearby 19.5.1 P2P_CLUSTER",
+        "Runtime permissions",
+        "Compare authentication digits",
+        "Normalize errors"
+      ],
+      "acceptanceCriteria": [
+        "Gradle build passes",
+        "Two physical devices exchange both directions offline"
+      ],
+      "testingRequirements": ["Native build", "Physical-device plan"],
+      "relevantFiles": ["modules/mesh-native/android/"],
+      "securityConsiderations": ["Synthetic data only; no automatic unverified accept"],
+      "knownBlockers": ["No JDK, Android SDK, ADB, or physical devices on host"],
+      "completionEvidence": []
+    },
+    {
+      "id": "M2-NET-004",
+      "title": "Add native file payload transfer",
+      "milestone": "M2",
+      "epic": "Native networking",
+      "description": "Stream private file payloads with progress, cancel, and interruption harness.",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "dependencies": ["M2-NET-003"],
+      "implementationRequirements": [
+        "No large JS buffers",
+        "Private scoped storage",
+        "Completion callback semantics"
+      ],
+      "acceptanceCriteria": ["File transfers and interruption status on devices"],
+      "testingRequirements": ["1/15/100 MiB physical transfers"],
+      "relevantFiles": ["modules/mesh-native/android/"],
+      "securityConsiderations": ["Synthetic encrypted-like fixtures only until E2EE"],
+      "knownBlockers": ["Hardware toolchain"],
+      "completionEvidence": []
+    },
+    {
+      "id": "M2-NET-005",
+      "title": "Add deterministic network fault injection",
+      "milestone": "M2",
+      "epic": "Network simulation",
+      "description": "Extend the simulated transport with deterministic packet loss, variable delay/reordering, partition healing, and peer restart scenarios.",
+      "priority": "P1",
+      "status": "DONE",
+      "dependencies": ["M2-NET-002"],
+      "implementationRequirements": [
+        "Fault decisions receive deterministic delivery metadata",
+        "Later sends can overtake delayed earlier sends",
+        "Partitions and reconnections preserve explicit connection semantics"
+      ],
+      "acceptanceCriteria": [
+        "Tests reproduce packet loss and reordering without random timing",
+        "Partition healing and peer recreation behave predictably"
+      ],
+      "testingRequirements": ["Deterministic simulated transport tests for every fault mode"],
+      "relevantFiles": [
+        "packages/networking/src/simulated.ts",
+        "packages/networking/test/simulated.test.ts"
+      ],
+      "securityConsiderations": [
+        "Fault metadata must not bypass payload size and connection validation"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Simulator exposes deterministic delivery ordinals to packet drop and additional-delay policies",
+        "Packet loss, overtaking/reordering, partition healing/reconnection, and peer recreation tests pass"
+      ]
+    },
+    {
+      "id": "M3-INGRESS-001",
+      "title": "Add bounded per-peer mesh ingress admission",
+      "milestone": "M3",
+      "epic": "Abuse resistance",
+      "description": "Rate-limit inbound packet count and bytes before parsing or authentication while bounding peer-accounting memory.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M2-NET-002"],
+      "implementationRequirements": [
+        "Admission happens before decode and authentication",
+        "Independent per-peer byte and packet windows",
+        "Reconnect does not reset an active window",
+        "Tracked peer table has a deterministic bound"
+      ],
+      "acceptanceCriteria": [
+        "Over-limit packets are dropped and counted separately",
+        "Admission resumes at the exact injected-clock boundary",
+        "Invalid limits fail during router construction"
+      ],
+      "testingRequirements": [
+        "Deterministic simulator tests for packet limit, boundary reset, and invalid configuration"
+      ],
+      "relevantFiles": ["packages/networking/src/router.ts", "docs/protocol/MESH_ROUTING.md"],
+      "securityConsiderations": [
+        "Limits reduce parser, authentication, memory, and battery flooding",
+        "Rotating Sybil peers and radio jamming remain residual risks"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Router admits inbound bytes against per-peer packet and byte windows before decode/authentication",
+        "Default 10 second windows cap each peer at 256 packets and 1 MiB while the accounting table caps at 128 peers",
+        "Passing simulator tests cover over-limit drops, separate metrics, exact clock-boundary reset, and invalid configuration"
+      ]
+    },
+    {
+      "id": "M3-MESH-001",
+      "title": "Implement bounded multi-hop router",
+      "milestone": "M3",
+      "epic": "Routing",
+      "description": "Forward validated opaque packets across simulated A-B-C with persistent-compatible decisions.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M2-NET-002"],
+      "implementationRequirements": ["Dedup", "TTL", "hop limit", "exclude ingress", "quotas"],
+      "acceptanceCriteria": [
+        "A reaches C only through B",
+        "Duplicates/expired packets not delivered"
+      ],
+      "testingRequirements": ["Deterministic topology/fault tests"],
+      "relevantFiles": ["packages/networking/", "packages/protocol/"],
+      "securityConsiderations": ["Authenticate before dedup/resource-expensive processing"],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "In-memory router requires injected authentication before dedup and bounds packet size, hop count, TTL, and seen-cache size",
+        "Deterministic A-B-C, duplicate suppression, hop exhaustion, and authentication-gate tests pass",
+        "Bounded in-memory store-forward, delayed connectivity, expiry, packet/byte backpressure, and per-peer concurrency tests pass",
+        "Durable restart recovery remains separately tracked in M3-STORE-001; native multi-hop remains hardware-blocked"
+      ]
+    },
+    {
+      "id": "M3-QUEUE-001",
+      "title": "Implement queue and delivery state machine",
+      "milestone": "M3",
+      "epic": "Persistence domain",
+      "description": "Define transport-independent outgoing/relay queue records, legal delivery transitions, retry scheduling, expiry, and repository contracts with a deterministic in-memory adapter.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M3-MESH-001"],
+      "implementationRequirements": [
+        "Distinguish hop forwarding from destination delivery",
+        "Inject clock and deterministic retry jitter",
+        "Bound attempts and validate all transitions",
+        "Keep owned history and relay records distinguishable"
+      ],
+      "acceptanceCriteria": [
+        "Illegal or regressive delivery transitions are rejected",
+        "Retry and expiry behavior is deterministic and bounded",
+        "Repository contract supports restart-capable adapters without coupling to SQLite"
+      ],
+      "testingRequirements": [
+        "Unit tests for every state transition, retry cap, expiry, and queue ordering"
+      ],
+      "relevantFiles": ["packages/storage/", "docs/protocol/MESSAGE_LIFECYCLE.md"],
+      "securityConsiderations": [
+        "A hop acknowledgement never produces delivered state",
+        "Relay records contain opaque packets rather than plaintext"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Queue/delivery state machine distinguishes hop, delivered, and read states with authenticated destination receipt requirements",
+        "Deterministic capped retry, expiry, illegal transition, repository ordering, payload copy, and rollback tests pass",
+        "In-memory transactional repository implements the adapter contract; durable SQLCipher adapter remains M3-STORE-001/M4-STORE-001"
+      ]
+    },
+    {
+      "id": "M3-SYNC-001",
+      "title": "Implement bounded missing-event reconciliation",
+      "milestone": "M3",
+      "epic": "Synchronization",
+      "description": "Build versioned per-author sequence summaries, bounded missing-range requests, and an idempotent authenticated event-index boundary.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M0-ARCH-001"],
+      "implementationRequirements": [
+        "Compact ordered per-author ranges",
+        "Strict author, range, event-count, payload, and response-byte limits",
+        "Authenticate and authorize before indexing",
+        "Reject event ID, author sequence, and predecessor-chain conflicts"
+      ],
+      "acceptanceCriteria": [
+        "Reconciliation requests exactly the bounded remote ranges absent locally",
+        "Duplicate events are idempotent and conflicting events fail closed",
+        "Out-of-order events cannot create an inconsistent per-author chain"
+      ],
+      "testingRequirements": [
+        "Unit tests for gaps, bounds, duplicates, conflicts, chain validation, and defensive payload copies"
+      ],
+      "relevantFiles": ["packages/protocol/src/sync.ts", "docs/architecture/SYNC_ARCHITECTURE.md"],
+      "securityConsiderations": [
+        "Authentication and authorization evidence is mandatory before mutation",
+        "Sequence ranges are reconciliation hints, not authorization ordering"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Versioned summaries compact sorted per-author sequences into canonical non-adjacent ranges",
+        "Missing-range requests are capped at 64 ranges and 512 events and response selection is capped at 256 KiB",
+        "Passing tests cover authentication/authorization gates, idempotency, conflicting IDs/sequences, predecessor chains, gaps, request bounds, and defensive payload copies"
+      ]
+    },
+    {
+      "id": "M3-RETENTION-001",
+      "title": "Implement isolated storage retention and quota planning",
+      "milestone": "M3",
+      "epic": "Resource management",
+      "description": "Plan deterministic expiry and domain-local quota eviction without allowing relay pressure to delete owned history or attachment state.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M3-QUEUE-001"],
+      "implementationRequirements": [
+        "Independent owned-history, relay-cache, and attachment-cache domains",
+        "Expired relay before delivered relay before least-recent relay",
+        "512 MiB and 72 hour provisional relay defaults",
+        "Owned history eviction requires an explicit independent limit"
+      ],
+      "acceptanceCriteria": [
+        "Relay quota never selects another domain",
+        "Eviction ordering is deterministic",
+        "Malformed or duplicate records fail before a plan is returned"
+      ],
+      "testingRequirements": [
+        "Unit tests for expiry, ordering, domain isolation, explicit history policy, and invalid metadata"
+      ],
+      "relevantFiles": [
+        "packages/storage/src/retention.ts",
+        "docs/architecture/STORAGE_ARCHITECTURE.md"
+      ],
+      "securityConsiderations": [
+        "Quotas limit storage-exhaustion attacks",
+        "Planning does not authorize deletion; durable transaction integration remains M3-STORE-001"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Planner validates unique bounded records and maintains independent owned-history, relay-cache, and attachment-cache byte totals",
+        "Provisional defaults enforce 512 MiB/72 hour relay limits with expired, delivered, and least-recent deterministic ordering",
+        "Passing tests prove relay quota isolation, explicit owned-history policy, invalid metadata rejection, and deterministic projection"
+      ]
+    },
+    {
+      "id": "M3-STORE-001",
+      "title": "Add durable outgoing and relay queues",
+      "milestone": "M3",
+      "epic": "Persistence",
+      "description": "Implement transactional queue, restart, retry, ack, expiry, and independent eviction domains.",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "dependencies": ["M3-MESH-001", "M3-QUEUE-001", "M3-RETENTION-001", "M4-STORE-001"],
+      "implementationRequirements": ["Single writer", "Backpressure", "Crash recovery"],
+      "acceptanceCriteria": [
+        "Store-forward survives restart",
+        "Relay eviction preserves owned history"
+      ],
+      "testingRequirements": ["SQLite integration and restart tests"],
+      "relevantFiles": ["packages/storage/"],
+      "securityConsiderations": ["Relay has ciphertext only"],
+      "knownBlockers": [
+        "Depends on M4-STORE-001 encrypted native SQLite, which cannot be built or device-tested without the Android toolchain"
+      ],
+      "completionEvidence": []
+    },
+    {
+      "id": "M4-STORE-001",
+      "title": "Integrate encrypted local storage",
+      "milestone": "M4",
+      "epic": "Storage",
+      "description": "Add SQLite migrations, SQLCipher runtime verification, and secure wrapped database key.",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "dependencies": ["M2-NET-003"],
+      "implementationRequirements": [
+        "Fail closed without cipher",
+        "Prepared statements",
+        "Atomic migrations"
+      ],
+      "acceptanceCriteria": ["Encrypted DB persists restart", "Plain SQLite build is rejected"],
+      "testingRequirements": ["Native integration tests on device"],
+      "relevantFiles": ["packages/storage/", "apps/mobile/app.config.ts"],
+      "securityConsiderations": ["Keys never stored beside ciphertext unwrapped"],
+      "knownBlockers": ["Native development build"],
+      "completionEvidence": []
+    },
+    {
+      "id": "M4-SEC-001",
+      "title": "Spike maintained secure messaging library",
+      "milestone": "M4",
+      "epic": "Cryptography",
+      "description": "Validate MLS/group and pairwise candidates on Android/iOS interfaces without custom crypto.",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "dependencies": ["M2-NET-003"],
+      "implementationRequirements": [
+        "FFI, persistence, ordering, licensing, vectors",
+        "Document rejection criteria"
+      ],
+      "acceptanceCriteria": [
+        "Candidate compiles on Android and passes official vectors",
+        "Architecture decision updated"
+      ],
+      "testingRequirements": ["Interop/test vectors; state restart"],
+      "relevantFiles": ["packages/crypto/", "docs/security/CRYPTOGRAPHY.md"],
+      "securityConsiderations": ["No prototype labeled secure"],
+      "knownBlockers": ["Android toolchain; iOS validation deferred to M8"],
+      "completionEvidence": []
+    },
+    {
+      "id": "M4-IDENTITY-001",
+      "title": "Generate and persist production local cryptographic identity",
+      "milestone": "M4",
+      "epic": "Identity security",
+      "description": "Create stable user/device identity keys with a maintained provider, wrap private state in platform secure storage, and recover it across restart without exposing secrets to ordinary preferences or logs.",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "dependencies": ["M4-SEC-001", "M4-STORE-001"],
+      "implementationRequirements": [
+        "Maintained reviewed key provider",
+        "Android Keystore wrapped private material",
+        "Stable public fingerprint independent from display name",
+        "Atomic first-launch and restart recovery"
+      ],
+      "acceptanceCriteria": [
+        "Private keys never enter plaintext app storage or logs",
+        "Identity survives process/device restart",
+        "Corrupt or unavailable key material fails closed"
+      ],
+      "testingRequirements": [
+        "Native restart, key invalidation, backup/restore, and leakage tests on physical Android"
+      ],
+      "relevantFiles": ["packages/crypto/", "apps/mobile/src/services/", "modules/mesh-native/"],
+      "securityConsiderations": [
+        "The current development-unsecured profile is not an acceptable fallback",
+        "Backup/recovery and multi-device identity remain post-MVP"
+      ],
+      "knownBlockers": [
+        "Maintained crypto provider selection and encrypted native persistence are blocked by the absent Android build/device environment"
+      ],
+      "completionEvidence": []
+    },
+    {
+      "id": "M4-DISCOVERY-001",
+      "title": "Integrate reviewed private discovery and invitation verification",
+      "milestone": "M4",
+      "epic": "Server discovery",
+      "description": "Bind opaque rate-limited name probes and authenticated invitation responses to the real transport and production server identity keys.",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "dependencies": ["M2-NET-003", "M4-SEC-001", "M4-SERVER-001"],
+      "implementationRequirements": [
+        "No plaintext public server-name directory",
+        "Reviewed probe construction and response authentication",
+        "Rotating discovery tokens, padding bounds, and per-peer rate limits",
+        "Fingerprint/QR confirmation before join"
+      ],
+      "acceptanceCriteria": [
+        "Same-name servers remain distinct and impersonating responses fail",
+        "Search reveals no channel/member/key data",
+        "Physical offline discovery works across supported devices"
+      ],
+      "testingRequirements": [
+        "Dictionary/enumeration abuse tests, malformed responses, and physical multi-device discovery"
+      ],
+      "relevantFiles": [
+        "packages/core/src/server.ts",
+        "packages/protocol/",
+        "modules/mesh-native/"
+      ],
+      "securityConsiderations": [
+        "A server-name probe is not a secure invitation secret",
+        "Traffic analysis and dictionary attacks remain partially mitigated"
+      ],
+      "knownBlockers": [
+        "Requires production crypto integration and real Android Nearby transport/device validation"
+      ],
+      "completionEvidence": []
+    },
+    {
+      "id": "M4-UX-001",
+      "title": "Implement secure server, invitation, join, and administration flows",
+      "milestone": "M4",
+      "epic": "Server UX",
+      "description": "Connect production identity/discovery/membership to server creation, QR invitation, pending join, request review, role management, and channel administration screens.",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "dependencies": ["M4-AUTH-001", "M4-DISCOVERY-001", "M4-IDENTITY-001", "M5-CHANNEL-001"],
+      "implementationRequirements": [
+        "No insecure development identity can create a production workspace",
+        "Pending users receive no private server state",
+        "UI states mirror finalized authorization rather than optimistic local role changes",
+        "Accessible fingerprint and failure-state presentation"
+      ],
+      "acceptanceCriteria": [
+        "Create/search/invite/join/approve/reject/role/channel flows work offline",
+        "Unauthorized UI commands are rejected by the domain layer",
+        "Restart restores pending/finalized state"
+      ],
+      "testingRequirements": [
+        "Component, integration, restart, accessibility, and physical transport tests"
+      ],
+      "relevantFiles": ["apps/mobile/app/", "apps/mobile/src/", "packages/core/"],
+      "securityConsiderations": [
+        "UI restrictions never replace authorization checks",
+        "Fingerprint comparison must remain available before trust"
+      ],
+      "knownBlockers": [
+        "Depends on blocked production identity, discovery, signed membership log, and durable storage"
+      ],
+      "completionEvidence": []
+    },
+    {
+      "id": "M4-AUTH-000",
+      "title": "Implement membership authorization policy engine",
+      "milestone": "M4",
+      "epic": "Authorization domain",
+      "description": "Implement coordinator epoch/sequence/hash-chain validation and owner/admin/member policy using injected signature and hashing services.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M0-SEC-001"],
+      "implementationRequirements": [
+        "Validate actor and coordinator authentication before applying an event",
+        "Authorize against the prior membership snapshot",
+        "Reject epoch, sequence, previous-hash, coordinator, and server mismatches",
+        "Support controlled owner and coordinator transfer"
+      ],
+      "acceptanceCriteria": [
+        "Forged, stale, conflicting, and unauthorized changes are rejected",
+        "Role and ownership changes produce deterministic immutable snapshots",
+        "Coordinator transfer invalidates the old epoch and coordinator"
+      ],
+      "testingRequirements": [
+        "Unit tests for every membership operation and hostile ordering/signature cases"
+      ],
+      "relevantFiles": ["packages/core/src/membership.ts", "docs/security/AUTHORIZATION.md"],
+      "securityConsiderations": [
+        "Injected test authentication is never a production crypto implementation",
+        "No timestamp is used as authority ordering"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Immutable coordinator epoch/sequence/previous-hash membership snapshots implemented with injected actor/coordinator authentication and event hashing",
+        "Owner/admin/member operations, hostile signature/order cases, ownership transfer, and coordinator transfer tests pass",
+        "Production cryptographic authenticator integration remains M4-AUTH-001/M4-SEC-001"
+      ]
+    },
+    {
+      "id": "M4-SERVER-001",
+      "title": "Implement server identity, invitations, and private discovery boundary",
+      "milestone": "M4",
+      "epic": "Server domain",
+      "description": "Create explicit cryptographically identified workspaces, authenticated invitation validation, and opaque name-probe derivation boundaries.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M4-AUTH-000"],
+      "implementationRequirements": [
+        "Display name is never server identity",
+        "Server creation bootstraps owner/coordinator membership",
+        "Invitation binds server ID and fingerprint with high-entropy secret and authenticator",
+        "Name query emits no plaintext server name"
+      ],
+      "acceptanceCriteria": [
+        "Duplicate names remain distinct by ID and fingerprint",
+        "Expired, weak, unauthenticated, or mismatched invitations fail verification",
+        "Probe construction is injected rather than a custom hash protocol"
+      ],
+      "testingRequirements": [
+        "Unit tests for identity, duplicate names, invitation failures, normalization, and probe bounds"
+      ],
+      "relevantFiles": ["packages/core/src/server.ts", "docs/protocol/PEER_DISCOVERY.md"],
+      "securityConsiderations": [
+        "Injected identity material and authenticators require M4-SEC-001 production integration",
+        "Name probes remain susceptible to dictionary attack and are not invitation secrets"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Explicit workspace creation binds stable server ID, public identity material, fingerprint, and owner/coordinator genesis membership",
+        "Authenticated invitations validate server binding, expiry, 32-byte minimum secret, and defensive byte copies",
+        "Passing tests prove duplicate-name separation, invitation failure modes, deterministic name normalization, and opaque injected probe bounds"
+      ]
+    },
+    {
+      "id": "M4-JOIN-001",
+      "title": "Implement join request state and rate-limit policy",
+      "milestone": "M4",
+      "epic": "Membership requests",
+      "description": "Implement pending/approved/rejected/expired/cancelled transitions, approval binding to a finalized membership event, and deterministic requester rate limiting.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M4-AUTH-000"],
+      "implementationRequirements": [
+        "Only pending requests can transition",
+        "Approval and rejection require an authorized administrator decision",
+        "Approval binds a finalized membership event ID",
+        "Expiry and rate limiting use injected timestamps"
+      ],
+      "acceptanceCriteria": [
+        "Unauthorized, late, replayed, and invalid transitions are rejected",
+        "Rate-limit decisions are deterministic at the window boundary"
+      ],
+      "testingRequirements": ["Unit tests for every state and rate-limit boundary"],
+      "relevantFiles": [
+        "packages/core/src/join-request.ts",
+        "docs/protocol/MEMBERSHIP_PROTOCOL.md"
+      ],
+      "securityConsiderations": [
+        "Pending requests confer no membership or private data access",
+        "Approval evidence is supplied by the finalized authorization layer"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Pending/approved/rejected/expired/cancelled immutable state machine implemented",
+        "Approval requires authorized administrator evidence and finalized membership event binding",
+        "Unauthorized, late, replayed, requester-cancellation, expiry, and inclusive rate-window tests pass"
+      ]
+    },
+    {
+      "id": "M4-AUTH-001",
+      "title": "Implement coordinator membership log",
+      "milestone": "M4",
+      "epic": "Authorization",
+      "description": "Validate signed serialized owner/admin/member changes and join state machine.",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "dependencies": ["M4-AUTH-000", "M4-SEC-001"],
+      "implementationRequirements": [
+        "Epoch/sequence/hash chain",
+        "Policy at prior state",
+        "Pending proposals"
+      ],
+      "acceptanceCriteria": [
+        "Forged/conflicting/stale changes rejected",
+        "Coordinator loss freezes changes"
+      ],
+      "testingRequirements": ["Unit/security partition tests"],
+      "relevantFiles": ["packages/core/", "packages/crypto/"],
+      "securityConsiderations": ["Central authorization invariant"],
+      "knownBlockers": [
+        "Production signatures, event hashing, and persisted log integration depend on blocked M4-SEC-001 and M4-STORE-001"
+      ],
+      "completionEvidence": []
+    },
+    {
+      "id": "M5-DIR-001",
+      "title": "Implement authorized partition-aware member directory",
+      "milestone": "M5",
+      "epic": "Member directory",
+      "description": "Project current membership, identity profiles, roles, and local peer observations into conservative reachability states.",
+      "priority": "P1",
+      "status": "DONE",
+      "dependencies": ["M4-AUTH-000", "M4-SERVER-001"],
+      "implementationRequirements": [
+        "Only current members may view the directory",
+        "Roles derive from finalized membership",
+        "Reachability distinguishes direct, mesh, recent, and unknown",
+        "Stale observations never imply online status"
+      ],
+      "acceptanceCriteria": [
+        "Nonmembers are denied",
+        "Every current member has one unambiguous profile",
+        "Reachability degrades predictably with an injected current time"
+      ],
+      "testingRequirements": [
+        "Unit tests for authorization, roles, path precedence, staleness, and malformed observations"
+      ],
+      "relevantFiles": ["packages/core/src/directory.ts", "docs/architecture/DATA_MODEL.md"],
+      "securityConsiderations": [
+        "Presence is a local observation, never a globally accurate claim",
+        "Old observations are omitted once outside the recent window"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Authorized projection combines finalized member roles with one validated identity profile per current member",
+        "Reachability derives from bounded local direct/mesh observations and degrades to recent then unknown using injected time",
+        "Passing tests cover viewer authorization, role projection, path precedence, stale/future observations, nonmember filtering, and duplicate/missing profiles"
+      ]
+    },
+    {
+      "id": "M5-DOMAIN-001",
+      "title": "Implement unified conversation access model",
+      "milestone": "M5",
+      "epic": "Conversation domain",
+      "description": "Model public channels, private channels, direct messages, and group direct messages with deterministic participant validation and access checks.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M4-AUTH-000", "M4-JOIN-001"],
+      "implementationRequirements": [
+        "All conversation kinds share one immutable model",
+        "Public access derives from current server membership",
+        "Private access requires explicit participant membership",
+        "Server administrator role grants no implicit private access"
+      ],
+      "acceptanceCriteria": [
+        "Invalid participant sets are rejected for each conversation kind",
+        "Removed server members and nonparticipant administrators cannot access protected conversations"
+      ],
+      "testingRequirements": ["Unit tests for all conversation kinds and authorization boundaries"],
+      "relevantFiles": ["packages/core/src/conversation.ts", "docs/security/AUTHORIZATION.md"],
+      "securityConsiderations": [
+        "Conversation access must be evaluated against authenticated membership state",
+        "Private participants remain independent from administrative role"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Unified immutable model validates public/private channel, direct-message, and group-direct participant invariants",
+        "Current server membership is required for every access decision and public access derives from membership",
+        "Nonparticipant administrators and removed participants are denied in passing tests"
+      ]
+    },
+    {
+      "id": "M5-CHANNEL-001",
+      "title": "Implement serialized channel lifecycle policy",
+      "milestone": "M5",
+      "epic": "Channel management",
+      "description": "Restrict channel creation to owner/admin and apply coordinator-finalized rename/archive events with conservative terminal archival.",
+      "priority": "P1",
+      "status": "DONE",
+      "dependencies": ["M4-AUTH-000", "M5-DOMAIN-001"],
+      "implementationRequirements": [
+        "Ordinary members cannot create or manage channels",
+        "Actor and membership coordinator authenticate every lifecycle event",
+        "Sequence and previous-event hash serialize changes",
+        "Archive is terminal in the MVP"
+      ],
+      "acceptanceCriteria": [
+        "Public/private channel creation follows owner/admin policy",
+        "Forged, stale, wrong-coordinator, and post-archive events fail closed",
+        "Direct/group conversations cannot receive channel lifecycle events"
+      ],
+      "testingRequirements": [
+        "Unit tests for creation policy, rename, archive, chain conflicts, signatures, and conversation type"
+      ],
+      "relevantFiles": ["packages/core/src/channel.ts", "packages/core/src/conversation.ts"],
+      "securityConsiderations": [
+        "Lifecycle authentication uses an injected production-crypto seam",
+        "Archival hides future sends but does not erase distributed history"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Conversation construction now reserves public/private channel creation for current owners and administrators",
+        "Channel lifecycle snapshots validate actor/coordinator authentication, membership coordinator epoch, sequence, and previous hash before rename/archive",
+        "Passing tests cover ordinary-member denial, normalized rename, terminal archive, stale/wrong-coordinator/forged events, and conversation-type rejection"
+      ]
+    },
+    {
+      "id": "M5-PARTICIPANT-001",
+      "title": "Implement serialized private-conversation participant changes",
+      "milestone": "M5",
+      "epic": "Conversation authorization",
+      "description": "Apply coordinator-finalized, hash-chained participant additions/removals and advance private conversation epochs conservatively.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M4-AUTH-000", "M5-DOMAIN-001"],
+      "implementationRequirements": [
+        "Current membership coordinator serializes every change",
+        "Actor and coordinator authentication precede mutation",
+        "Private-channel changes require owner/admin",
+        "Group-DM changes require the creator in the MVP",
+        "Public-channel and direct-message participant sets are immutable"
+      ],
+      "acceptanceCriteria": [
+        "Wrong epoch, sequence, previous hash, coordinator, or signature fails closed",
+        "Participant bounds remain valid",
+        "Every finalized change advances the participant epoch"
+      ],
+      "testingRequirements": [
+        "Unit tests for policy, signatures, chain order, coordinator binding, and participant bounds"
+      ],
+      "relevantFiles": ["packages/core/src/participant.ts", "docs/security/AUTHORIZATION.md"],
+      "securityConsiderations": [
+        "Epoch advancement is an authorization signal; actual group-key rotation remains M4-SEC-001",
+        "New participants receive no historical keys by this domain operation"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Coordinator-bound participant snapshots validate server/conversation IDs, coordinator epoch, conversation epoch, sequence, previous hash, and actor/coordinator authentication",
+        "Private-channel owner/admin and group-DM creator policies enforce participant and creator invariants while public/one-to-one membership is immutable",
+        "Passing tests cover valid epoch advancement, forged/stale/wrong-coordinator rejection, creator policy, and the group minimum"
+      ]
+    },
+    {
+      "id": "M5-HISTORY-001",
+      "title": "Implement bounded local conversation history projection",
+      "milestone": "M5",
+      "epic": "Conversation history",
+      "description": "Accept authenticated authorized protected-message references idempotently and project deterministic history and explicit unread state.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M3-SYNC-001", "M5-DOMAIN-001"],
+      "implementationRequirements": [
+        "Authenticate and authorize at the referenced conversation epoch before mutation",
+        "Reject message ID and per-author sequence conflicts",
+        "Concurrent messages coexist under deterministic display ordering",
+        "Read state uses explicit message IDs and local authorship"
+      ],
+      "acceptanceCriteria": [
+        "Duplicates are idempotent and conflicts fail closed",
+        "Unread counts exclude local and explicitly read messages",
+        "History growth is bounded"
+      ],
+      "testingRequirements": [
+        "Unit tests for evidence gates, conflicts, concurrent ordering, read state, and capacity"
+      ],
+      "relevantFiles": ["packages/core/src/history.ts", "docs/architecture/SYNC_ARCHITECTURE.md"],
+      "securityConsiderations": [
+        "Records hold protected content references, not relay plaintext",
+        "Timestamps affect display order only and never authorization"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "In-memory projection requires authenticated and conversation-epoch-authorized evidence before accepting protected content references",
+        "Message IDs and per-author sequences are idempotent/conflict checked while concurrent authors coexist under deterministic display ordering",
+        "Passing tests cover authorization failures, conflicts, explicit read state, local authorship, unread counts, and capacity enforcement"
+      ]
+    },
+    {
+      "id": "M5-MSG-000",
+      "title": "Define opaque encrypted-message and destination-receipt contracts",
+      "milestone": "M5",
+      "epic": "Messaging protocol",
+      "description": "Validate bounded ciphertext envelopes and cryptographically pluggable destination receipts while keeping hop acceptance semantically separate.",
+      "priority": "P0",
+      "status": "DONE",
+      "dependencies": ["M3-SYNC-001", "M5-DOMAIN-001"],
+      "implementationRequirements": [
+        "Opaque bounded ciphertext only",
+        "Version, identifier, epoch, and lifetime validation",
+        "Receipt binds message, destination scope, epoch, and lifetime before authentication",
+        "Hop receipt cannot prove destination delivery"
+      ],
+      "acceptanceCriteria": [
+        "Malformed or oversized envelopes fail closed",
+        "Only a matching authenticated destination receipt can advance end-to-end delivery",
+        "Ciphertext and authenticators are defensively copied"
+      ],
+      "testingRequirements": [
+        "Unit tests for bounds, bindings, authentication failure, lifetime, and hop/destination separation"
+      ],
+      "relevantFiles": ["packages/protocol/src/message.ts", "docs/protocol/MESSAGE_LIFECYCLE.md"],
+      "securityConsiderations": [
+        "The structural validator is not a cryptographic implementation",
+        "Crypto suite identifier is provisional until M4-SEC-001"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Versioned encrypted-message envelope validates identifiers, epoch, lifetime, provisional suite ID, and a 24 KiB opaque ciphertext bound",
+        "Destination receipts bind message ID, opaque destination scope, epoch, and message lifetime before invoking the injected authenticator",
+        "Passing tests prove ciphertext defensive copying, malformed-bound rejection, failed-authentication handling, and hop/destination receipt separation"
+      ]
+    },
+    {
+      "id": "M5-PROJECTION-001",
+      "title": "Implement authorized conversation-list projection",
+      "milestone": "M5",
+      "epic": "Conversation application state",
+      "description": "Combine conversation authorization, channel lifecycle, history, unread counts, and local activity into a deterministic bounded list projection.",
+      "priority": "P1",
+      "status": "DONE",
+      "dependencies": ["M5-CHANNEL-001", "M5-DOMAIN-001", "M5-HISTORY-001"],
+      "implementationRequirements": [
+        "Exclude conversations the viewer cannot access",
+        "Keep archived channels distinguishable",
+        "Order by local activity hint then stable ID",
+        "Carry unread counts without exposing protected content"
+      ],
+      "acceptanceCriteria": [
+        "Removed/nonparticipant users receive no protected entry",
+        "Duplicate or mismatched projection inputs fail closed",
+        "Ordering and unread state are deterministic"
+      ],
+      "testingRequirements": [
+        "Unit tests for access, archive, activity ordering, unread state, duplicates, and bounds"
+      ],
+      "relevantFiles": ["packages/core/", "apps/mobile/"],
+      "securityConsiderations": [
+        "Projection metadata is local authorized state",
+        "Activity timestamps are ordering hints, not security clocks"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Projection validates viewer membership, server/history bindings, duplicate sources, archive applicability, bounds, and unread consistency",
+        "Conversation access policy filters nonparticipant administrators and removed viewers before an entry is emitted",
+        "Passing tests cover activity ordering, unread/archive state, access filtering, mismatches, duplicates, type errors, and bounds"
+      ]
+    },
+    {
+      "id": "M5-MSG-001",
+      "title": "Deliver encrypted text vertical slice",
+      "milestone": "M5",
+      "epic": "Messaging",
+      "description": "Persist, encrypt, route, sync, decrypt, and render authorized text with accurate states.",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "dependencies": [
+        "M3-STORE-001",
+        "M3-SYNC-001",
+        "M4-AUTH-001",
+        "M4-SEC-001",
+        "M5-CHANNEL-001",
+        "M5-DOMAIN-001",
+        "M5-HISTORY-001",
+        "M5-MSG-000",
+        "M5-PARTICIPANT-001",
+        "M5-PROJECTION-001"
+      ],
+      "implementationRequirements": [
+        "All four conversation types",
+        "Independent contexts",
+        "Idempotent history"
+      ],
+      "acceptanceCriteria": ["Offline messages survive restart and relays see no plaintext"],
+      "testingRequirements": ["Integration, simulator, physical device, security tests"],
+      "relevantFiles": ["apps/mobile/", "packages/core/"],
+      "securityConsiderations": ["Admin no implicit private access"],
+      "knownBlockers": [
+        "Production E2EE and restart-safe persistence depend on blocked M4-SEC-001, M4-AUTH-001, and M3-STORE-001"
+      ],
+      "completionEvidence": []
+    },
+    {
+      "id": "M5-UX-001",
+      "title": "Implement production workspace, conversation, and member-directory UI",
+      "milestone": "M5",
+      "epic": "Messaging UX",
+      "description": "Render channel/conversation lists, protected history, compose/queue/delivery states, member directory, networking status, and settings against durable production services.",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "dependencies": ["M4-UX-001", "M5-MSG-001", "M5-PROJECTION-001"],
+      "implementationRequirements": [
+        "All four conversation types",
+        "Honest queued/forwarded/delivered/read states",
+        "Accessible connection and failure messages",
+        "Light/dark and localization-ready structure"
+      ],
+      "acceptanceCriteria": [
+        "Authorized offline text workflow survives restart",
+        "Private conversations never appear for unauthorized members",
+        "Core screens pass accessibility review"
+      ],
+      "testingRequirements": ["Component, integration, E2E, restart, and accessibility tests"],
+      "relevantFiles": ["apps/mobile/app/", "apps/mobile/src/"],
+      "securityConsiderations": [
+        "No plaintext sensitive content in logs or diagnostics",
+        "Rendering depends on production-authenticated/decrypted local state"
+      ],
+      "knownBlockers": [
+        "Requires blocked server UX, production encrypted messaging, and durable persistence"
+      ],
+      "completionEvidence": []
+    },
+    {
+      "id": "M6-MEDIA-000",
+      "title": "Implement bounded attachment manifest and resume state",
+      "milestone": "M6",
+      "epic": "Media protocol",
+      "description": "Validate encrypted attachment metadata, relay-safe envelopes, chunk integrity declarations, and deterministic resumable transfer state.",
+      "priority": "P1",
+      "status": "DONE",
+      "dependencies": ["M5-DOMAIN-001"],
+      "implementationRequirements": [
+        "Conservative per-kind ciphertext size limits",
+        "Exact chunk count and SHA-256 digest validation",
+        "Relay envelope excludes protected attachment metadata",
+        "Idempotent verified-chunk resume state and final integrity gate"
+      ],
+      "acceptanceCriteria": [
+        "Malformed and oversized manifests are rejected",
+        "Missing chunks and byte progress are deterministic",
+        "Transfer cannot complete before every chunk and final ciphertext digest validate"
+      ],
+      "testingRequirements": [
+        "Unit tests for bounds, metadata exposure, resume, duplicate chunks, and tampering"
+      ],
+      "relevantFiles": [
+        "packages/protocol/src/attachment.ts",
+        "docs/protocol/ATTACHMENT_TRANSFER.md"
+      ],
+      "securityConsiderations": [
+        "Manifest is protected conversation content and relay envelope is deliberately minimal",
+        "Digest validation does not replace authenticated encryption"
+      ],
+      "knownBlockers": [],
+      "completionEvidence": [
+        "Versioned manifest validator enforces per-kind ciphertext, chunk-size, chunk-count, expiry, identifier, and SHA-256 digest bounds",
+        "Relay-safe envelope excludes conversation ID, media kind, and integrity digests",
+        "Passing tests cover deterministic resume progress, duplicate suppression, missing chunks, per-chunk tamper rejection, and final integrity gating"
+      ]
+    },
+    {
+      "id": "M6-MEDIA-001",
+      "title": "Implement encrypted attachment pipeline",
+      "milestone": "M6",
+      "epic": "Media",
+      "description": "Add image/video/voice manifests, native streaming, chunks, integrity, resume, policies.",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "dependencies": ["M2-NET-004", "M5-MSG-001", "M6-MEDIA-000"],
+      "implementationRequirements": [
+        "No large JS buffers",
+        "Encrypted metadata/thumbnails",
+        "Quota preflight"
+      ],
+      "acceptanceCriteria": ["All media types transfer within documented limits and resume"],
+      "testingRequirements": ["Memory, interruption, tamper, device tests"],
+      "relevantFiles": ["packages/protocol/", "modules/mesh-native/", "apps/mobile/"],
+      "securityConsiderations": ["Private temporary files and authenticated chunks"],
+      "knownBlockers": [
+        "Requires blocked native file transport M2-NET-004 and encrypted text/persistence vertical slice M5-MSG-001"
+      ],
+      "completionEvidence": []
+    },
+    {
+      "id": "M7-REL-001",
+      "title": "Android MVP hardening and release gate",
+      "milestone": "M7",
+      "epic": "Release",
+      "description": "Complete audit, performance, battery, accessibility, compatibility, and reproducible release build.",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "dependencies": ["M6-MEDIA-001"],
+      "implementationRequirements": ["No critical security findings", "Known limits and user docs"],
+      "acceptanceCriteria": ["MVP definition and physical matrix satisfied"],
+      "testingRequirements": ["Full regression/security/performance/device suite"],
+      "relevantFiles": ["docs/testing/", "apps/mobile/"],
+      "securityConsiderations": ["Independent security review recommended"],
+      "knownBlockers": ["Multiple physical devices required"],
+      "completionEvidence": []
+    },
+    {
+      "id": "M8-IOS-001",
+      "title": "Implement and validate iOS interoperability",
+      "milestone": "M8",
+      "epic": "iOS",
+      "description": "Build Swift transport, storage/keys, and Android-iOS message/file interoperability.",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "dependencies": ["M7-REL-001"],
+      "implementationRequirements": ["Xcode signing/entitlements", "Foreground/background truth"],
+      "acceptanceCriteria": ["Physical Android-iOS E2EE and attachments pass"],
+      "testingRequirements": ["Native build and device matrix"],
+      "relevantFiles": ["modules/mesh-native/ios/"],
+      "securityConsiderations": ["Keychain and cross-platform vectors"],
+      "knownBlockers": ["Requires macOS, Xcode, signing, iOS hardware"],
+      "completionEvidence": []
+    }
+  ]
+}

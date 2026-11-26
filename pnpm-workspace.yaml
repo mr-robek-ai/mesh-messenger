@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+  - modules/*
+
+allowBuilds:
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - expo-crypto@58.0.9

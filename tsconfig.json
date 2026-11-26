@@ -1,0 +1,12 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/protocol" },
+    { "path": "packages/networking" },
+    { "path": "packages/storage" },
+    { "path": "packages/testing" },
+    { "path": "modules/mesh-native" },
+    { "path": "apps/mobile" }
+  ]
+}
