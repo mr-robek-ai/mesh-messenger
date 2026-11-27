@@ -217,7 +217,7 @@
       "epic": "Native networking",
       "description": "Compile module and validate advertise/discover/explicit connect/duplex synthetic bytes.",
       "priority": "P0",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "dependencies": ["M1-INFRA-002", "M2-NET-001"],
       "implementationRequirements": [
         "Nearby 19.3.0 compatibility pin with P2P_CLUSTER",
@@ -236,7 +236,9 @@
         "No Android SDK, ADB, or physical devices on the local host; hosted compilation is available but radio validation requires at least two physical devices"
       ],
       "completionEvidence": [
-        "GitHub Actions run 45906000024 passed Expo prebuild, :app:assembleDebug, and APK artifact upload on commit 0509f6b"
+        "GitHub Actions run 45906000024 passed Expo prebuild, :app:assembleDebug, and APK artifact upload on commit 0509f6b",
+        "GitHub Actions run 46042952841 passed permission/error/diagnostics hardening, :app:assembleDebug, and APK artifact upload on commit f76d4ca",
+        "pnpm check passed 19 test files / 105 tests and Android Metro export bundled 1,162 modules on 2026-11-27"
       ]
     },
     {
