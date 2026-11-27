@@ -4,8 +4,8 @@
 //! exposes only a version and a self-test status: no key, credential, plaintext,
 //! serialized group state, or provider object can cross the boundary.
 
-use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::ffi::c_void;
+use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use mls_rs::{
     client_builder::MlsConfig,
