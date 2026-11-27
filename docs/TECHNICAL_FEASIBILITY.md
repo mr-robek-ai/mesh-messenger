@@ -1,6 +1,6 @@
 # Technical feasibility
 
-Research checked 2026-11-26. “Documented” is not experimental proof.
+Research checked 2026-11-27. “Documented” is not experimental proof.
 
 ## Nearby Connections
 
@@ -23,6 +23,11 @@ Unverified: real offline/airplane behavior, maximum simultaneous links, OEM comp
 
 ## Cryptography
 
-MLS RFC 9420 assumes authentication and delivery services and ordered group-state operations; it does not solve app authorization/partition conflicts. OpenMLS implements RFC 9420, but documented CI targets do not prove Android/iOS FFI. Sources: https://datatracker.ietf.org/doc/html/rfc9420, https://book.openmls.tech/introduction.html, https://github.com/openmls/openmls/releases
+- MLS RFC 9420 defines group epochs advanced by ordered proposals and commits. RFC 9750 separates MLS from application authentication/delivery services; neither document solves this product's authorization or partition-conflict policy. Sources: https://www.rfc-editor.org/rfc/rfc9420.html, https://www.rfc-editor.org/rfc/rfc9750.html
+- AWS Labs `mls-rs` is the leading **experimental** integration candidate. Upstream includes `mls-rs-uniffi` for Kotlin/Swift generation and uses MIT OR Apache-2.0 licensing. The current wrapper is pre-1.0, uses an OpenSSL crypto provider, exposes secret bytes through its wrapper API, and is not shipped as a supported Android AAR or iOS XCFramework. A project-owned narrow native wrapper and cross-compilation pipeline require proof. Sources: https://github.com/awslabs/mls-rs, https://github.com/awslabs/mls-rs/tree/main/mls-rs-uniffi
+- OpenMLS implements RFC 9420, but upstream describes Android/iOS Rust targets as unsupported and CI-built rather than tested, and it offers no maintained mobile binding. It remains useful for vectors and interoperability. Source: https://github.com/openmls/openmls
+- Signal's `libsignal` has mobile bridges, but its official README says outside use is unsupported and bridge APIs may change without notice. It is not selected. Source: https://github.com/signalapp/libsignal
+
+Unverified: Android Rust/OpenSSL cross-compilation, binary packaging, Keystore-wrapped state, restart safety, official vector conformance in the final wrapper, independent interoperability, binary size, native memory behavior, and iOS integration. Production E2EE remains blocked until these are demonstrated.
 
 Conclusion: Android Nearby PoC is technically plausible but not validated. Production secure messaging remains contingent on physical transport experiments and a maintained mobile cryptographic implementation spike.

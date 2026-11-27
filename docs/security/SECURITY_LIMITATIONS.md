@@ -1,6 +1,7 @@
 # Security limitations
 
 - Current executable code has no E2EE, secure identity, encrypted persistence, or authorization; it is a synthetic PoC only.
+- `mls-rs` is only an experimental spike candidate. No cryptographic provider is integrated, and no Android/iOS build, vector, interoperability, restart, or secure-key-boundary evidence exists yet.
 - Nearby exposes proximity/timing/volume metadata and Google documents SDK usage analytics/device information collection.
 - Name search is dictionary-enumerable unless protected by an invitation secret; even blinded designs leak queries to responsive peers.
 - A compromised/unlocked participant endpoint can read/copy authorized plaintext and send valid malicious content.

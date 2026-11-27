@@ -5,9 +5,9 @@ Last updated: 2026-11-27 (Europe/Warsaw)
 ## Current position
 
 - Milestone: M2 Android source build validated; physical radio validation remains externally blocked
-- Active task: none; 25 canonical tasks are DONE and 14 are BLOCKED on external validation/dependencies
-- Last completed engineering batch: Android Nearby permission/error/diagnostics hardening with successful hosted APK build
-- Next: install the debug APK on at least two physical Google Play services devices and resume M2-NET-003 radio validation; independently resolve maintained-crypto prerequisites for M4-SEC-001/M4-STORE-001
+- Active task: none; every remaining canonical task has an external or prerequisite blocker (25 DONE / 14 BLOCKED)
+- Last completed engineering batch: Android Nearby hardening and hosted APK build, followed by the M4 secure-messaging provider feasibility review
+- Next: install the debug APK on at least two physical Google Play services devices and resume M2-NET-003 radio validation; separately provision a Rust/Android toolchain for the native `mls-rs` spike in M4-SEC-001
 
 ## Repository health
 
@@ -33,9 +33,9 @@ Last updated: 2026-11-27 (Europe/Warsaw)
 ## Known blockers and decisions
 
 - Hardware-dependent M2 exit criteria remain blocked.
-- MLS/OpenMLS mobile FFI and offline commit ordering are unresolved; do not implement production encryption ad hoc.
+- MLS remains proposed. `mls-rs`/UniFFI is the preferred experimental spike candidate, but Android packaging, opaque native key handling, vector/interoperability evidence, persisted restart safety, and offline commit ordering are unresolved. OpenMLS mobile targets and external `libsignal` use lack the required upstream support. Do not implement production encryption ad hoc.
 - Nearby SDK collects usage analytics/device performance information according to Google documentation; privacy/product acceptability requires an owner decision and device verification.
 - Development identity IDs now use Expo Crypto UUIDv4 and profile metadata uses SecureStore, but no cryptographic identity key exists. Secure identity and native persistence validation remain M4.
 - Nearby 19.5.1 cannot compile under Expo SDK 58 because its Kotlin 2.4 metadata is newer than Expo's Kotlin 2.2 compiler. The module is compatibility-pinned to Nearby 19.3.0; revisit the pin with a future Expo upgrade.
 - Mesh forwarding and bounded queue backpressure are process-memory simulation only; persistence, restart recovery, destination acknowledgements, and native multi-hop remain.
-- No canonical task remains unblocked. The next M2 batch requires at least two physical Google Play services Android devices (plus ADB on the installation host); the M4 path requires a maintained crypto candidate that can be compiled and tested on Android.
+- No canonical task remains unblocked. The next M2 batch requires at least two physical Google Play services Android devices (plus ADB on the installation host); the M4 path requires a Rust/Android build environment and a deliberately narrow native `mls-rs` wrapper spike.

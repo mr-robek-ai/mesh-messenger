@@ -525,8 +525,14 @@
       "testingRequirements": ["Interop/test vectors; state restart"],
       "relevantFiles": ["packages/crypto/", "docs/security/CRYPTOGRAPHY.md"],
       "securityConsiderations": ["No prototype labeled secure"],
-      "knownBlockers": ["Android toolchain; iOS validation deferred to M8"],
-      "completionEvidence": []
+      "knownBlockers": [
+        "No upstream-supported audited mobile artifact route: mls-rs UniFFI is experimental and OpenSSL-bound; OpenMLS mobile targets are unsupported/build-only; libsignal external use is unsupported",
+        "Android Rust packaging, opaque native key handling, official vectors, restart safety, and interoperability are unproven; iOS validation is deferred to M8"
+      ],
+      "completionEvidence": [
+        "Official RFC and upstream implementation review recorded in docs/security/CRYPTOGRAPHY.md, docs/TECHNICAL_FEASIBILITY.md, and ADR-007",
+        "mls-rs selected only as an experimental native spike candidate; no production dependency or security claim introduced"
+      ]
     },
     {
       "id": "M4-IDENTITY-001",
