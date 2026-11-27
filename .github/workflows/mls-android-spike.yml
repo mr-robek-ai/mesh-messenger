@@ -45,7 +45,13 @@ jobs:
         run: |
           git clone --depth 1 --branch "$MLS_RS_TAG" https://github.com/awslabs/mls-rs.git /tmp/mls-rs-upstream
           test "$(git -C /tmp/mls-rs-upstream rev-parse HEAD)" = "$MLS_RS_COMMIT"
+          if test -f experiments/mls-android/mls-rs-upstream.Cargo.lock; then
+            cp experiments/mls-android/mls-rs-upstream.Cargo.lock /tmp/mls-rs-upstream/Cargo.lock
+          else
+            cargo generate-lockfile --manifest-path /tmp/mls-rs-upstream/Cargo.toml
+          fi
           cargo test --manifest-path /tmp/mls-rs-upstream/Cargo.toml --locked -p mls-rs-crypto-rustcrypto mls_core_tests
+          cp /tmp/mls-rs-upstream/Cargo.lock experiments/mls-android/mls-rs-upstream.Cargo.lock
       - name: Install pinned Android Rust builder
         run: cargo install cargo-ndk --version 4.1.2 --locked
       - name: Cross-compile Android ARM64 library
@@ -61,6 +67,7 @@ jobs:
           name: mls-android-spike-arm64
           path: |
             experiments/mls-android/Cargo.lock
+            experiments/mls-android/mls-rs-upstream.Cargo.lock
             experiments/mls-android/target/aarch64-linux-android/release/libmesh_mls_android_spike.so
           if-no-files-found: error
           retention-days: 7

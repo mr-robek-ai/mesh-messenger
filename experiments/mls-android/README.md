@@ -27,4 +27,4 @@ Run host tests where Rust is available:
 cargo test --manifest-path experiments/mls-android/Cargo.toml
 ```
 
-The `MLS Android spike` GitHub workflow runs formatting, Clippy, host tests, the upstream RustCrypto provider vector suite from the exact pinned tag, and an Android ARM64 release cross-build. It uploads the `.so` and generated lockfile for evidence. An independent MLS interoperability suite and physical Android invocation remain required before M4-SEC-001 can be completed.
+The `MLS Android spike` GitHub workflow runs formatting, Clippy, host tests, the upstream RustCrypto provider vector suite from the exact pinned tag, and an Android ARM64 release cross-build. It uploads the `.so`, the spike lockfile, and the separately captured upstream vector-suite lockfile for evidence. Once captured, both lockfiles are committed and reused with `--locked`. An independent MLS interoperability suite and physical Android invocation remain required before M4-SEC-001 can be completed.
