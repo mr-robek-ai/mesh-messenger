@@ -28,7 +28,7 @@ No cryptographic dependency is added to production code until a native-only `mls
 6. dependency provenance, license, binary size, native memory safety, and vulnerability posture are reviewed;
 7. an iOS-compatible interface is designed, with compilation and device validation deferred to M8.
 
-The upstream UniFFI wrapper is evidence that Kotlin/Swift bindings are possible, not an acceptable production boundary. The project needs a narrower native API using opaque handles and platform-protected wrapping keys.
+The upstream UniFFI wrapper is evidence that Kotlin/Swift bindings are possible, not an acceptable production boundary. The initial `experiments/mls-android` crate therefore exposes only scalar diagnostic status through a C ABI and uses the upstream-experimental RustCrypto provider solely to prove cross-compilation. A later production integration needs a reviewed provider plus a narrower native API using opaque handles and platform-protected wrapping keys.
 
 ## Pairwise messaging
 

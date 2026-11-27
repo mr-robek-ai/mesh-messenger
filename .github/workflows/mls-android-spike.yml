@@ -1,0 +1,66 @@
+name: MLS Android spike
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mls-android-spike.yml'
+      - 'experiments/mls-android/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CARGO_TERM_COLOR: always
+      MLS_RS_TAG: '0.58.0'
+      MLS_RS_COMMIT: '67fc7e2efbb96188bca9fd67c8a45699c7d71de7'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: 1.91.1
+          target: aarch64-linux-android
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: experiments/mls-android
+      - name: Generate dependency lock
+        working-directory: experiments/mls-android
+        run: cargo generate-lockfile
+      - name: Check formatting
+        working-directory: experiments/mls-android
+        run: cargo fmt --check
+      - name: Run Clippy
+        working-directory: experiments/mls-android
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Run isolated host tests
+        working-directory: experiments/mls-android
+        run: cargo test --locked
+      - name: Verify pinned upstream RustCrypto vectors
+        run: |
+          git clone --depth 1 --branch "$MLS_RS_TAG" https://github.com/awslabs/mls-rs.git /tmp/mls-rs-upstream
+          test "$(git -C /tmp/mls-rs-upstream rev-parse HEAD)" = "$MLS_RS_COMMIT"
+          cargo test --manifest-path /tmp/mls-rs-upstream/Cargo.toml --locked -p mls-rs-crypto-rustcrypto mls_core_tests
+      - name: Install pinned Android Rust builder
+        run: cargo install cargo-ndk --version 4.1.2 --locked
+      - name: Cross-compile Android ARM64 library
+        working-directory: experiments/mls-android
+        run: cargo ndk -t arm64-v8a -p 23 build --release --locked
+      - name: Verify Android artifact
+        run: |
+          test -s experiments/mls-android/target/aarch64-linux-android/release/libmesh_mls_android_spike.so
+          file experiments/mls-android/target/aarch64-linux-android/release/libmesh_mls_android_spike.so
+      - name: Upload feasibility evidence
+        uses: actions/upload-artifact@v6
+        with:
+          name: mls-android-spike-arm64
+          path: |
+            experiments/mls-android/Cargo.lock
+            experiments/mls-android/target/aarch64-linux-android/release/libmesh_mls_android_spike.so
+          if-no-files-found: error
+          retention-days: 7

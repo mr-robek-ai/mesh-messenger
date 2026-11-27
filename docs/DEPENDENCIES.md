@@ -19,3 +19,5 @@ Checked 2026-11-26. Exact versions are locked for reproducibility; upgrades requ
 | pnpm                        |           12.4.2 | workspace/package lock                                            |
 
 Expo SQLite is not installed. SQLCipher requires config plugin + prebuild and runtime `cipher_version` verification. SecureStore is installed for small development-profile metadata, but no private identity key exists yet and native behavior is unvalidated. OpenMLS is proposed research, not a dependency. Google's current Nearby 19.5.1 artifact uses Kotlin 2.4 metadata and failed under Expo SDK 58's Kotlin 2.2 compiler; hosted build 45906000024 validates the 19.3.0 pin.
+
+The isolated `experiments/mls-android` crate pins `mls-rs` 0.58.0 and the experimental `mls-rs-crypto-rustcrypto` 0.24.0 provider. These are feasibility dependencies only: they are not linked into the application or accepted as production cryptography. CI pins Rust 1.91.1, `cargo-ndk` 4.1.2, Android API 23, and upstream tag commit `67fc7e2efbb96188bca9fd67c8a45699c7d71de7`.

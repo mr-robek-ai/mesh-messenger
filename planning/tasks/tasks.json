@@ -248,8 +248,8 @@
       "epic": "Native networking",
       "description": "Stream private file payloads with progress, cancel, and interruption harness.",
       "priority": "P1",
-      "status": "BLOCKED",
-      "dependencies": ["M2-NET-003"],
+      "status": "IN_PROGRESS",
+      "dependencies": [],
       "implementationRequirements": [
         "No large JS buffers",
         "Private scoped storage",

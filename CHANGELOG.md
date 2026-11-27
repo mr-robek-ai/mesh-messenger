@@ -4,6 +4,7 @@ All notable changes are recorded here. This project has no release yet.
 
 ## Unreleased
 
+- Added an isolated, non-production `mls-rs` Android feasibility crate and hosted workflow for group-flow tests, upstream provider vectors, and ARM64 cross-compilation without exposing cryptographic state through the FFI boundary.
 - Initialized Expo 58 monorepo, deterministic transport simulator, mobile shell, and Android Nearby PoC source.
 - Added M0 architecture/security/protocol documentation and canonical task registry.
 - Added authentication-gated, TTL/hop-bounded multi-hop forwarding with deterministic A-B-C tests.
