@@ -29,7 +29,7 @@ gh run watch
 
 - Simulator discovery, connection, bidirectional bytes, loss, validation, and bounded A→B→C forwarding are covered by automated tests.
 - Domain/protocol tests cover membership and conversation authorization, join requests, discovery/invitation boundaries, synchronization, queues/retention, protected message/attachment envelopes, history/unread state, and channel/participant lifecycles.
-- Android Kotlin source implements Nearby advertising, discovery, explicit connection acceptance, authentication digits, and synthetic byte payloads using `P2P_CLUSTER`.
+- Android Kotlin source implements Nearby advertising, discovery, version-aware permission preflight, explicit connection acceptance, authentication digits, normalized errors, and synthetic byte payloads using `P2P_CLUSTER`. The diagnostics screen drives the physical two-device flow while keeping it visibly separate from simulation.
 - GitHub Actions run [45906000024](https://github.com/mr-robek-ai/mesh-messenger/actions/runs/45906000024) compiled and uploaded the debug APK. No physical-device radio test has run; this local Linux host has no Java/Android tooling or connected devices.
 
 Start with `AGENTS.md` and `STATUS.md`. No project license has been selected.

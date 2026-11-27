@@ -13,14 +13,6 @@ const config: ExpoConfig = {
   experiments: { typedRoutes: true },
   android: {
     package: 'dev.meshmessenger.mobile',
-    permissions: [
-      'android.permission.ACCESS_COARSE_LOCATION',
-      'android.permission.ACCESS_FINE_LOCATION',
-      'android.permission.BLUETOOTH_ADVERTISE',
-      'android.permission.BLUETOOTH_CONNECT',
-      'android.permission.BLUETOOTH_SCAN',
-      'android.permission.NEARBY_WIFI_DEVICES',
-    ],
   },
   ios: {
     bundleIdentifier: 'dev.meshmessenger.mobile',

@@ -1,4 +1,16 @@
-import { requireOptionalNativeModule } from 'expo-modules-core';
+import { type EventSubscription, requireOptionalNativeModule } from 'expo-modules-core';
+
+export { normalizeNativeMeshError, type NativeMeshFailure } from './errors';
+
+export type NativeMeshPlatformStatus =
+  | 'experimental-nearby-connections'
+  | 'unsupported-not-implemented';
+
+export interface NativeMeshPermissionStatus {
+  readonly granted: boolean;
+  readonly required: readonly string[];
+  readonly missing: readonly string[];
+}
 
 export type NativeMeshEvent =
   | { readonly type: 'peerFound'; readonly endpointId: string; readonly displayName: string }
@@ -9,14 +21,38 @@ export type NativeMeshEvent =
       readonly displayName: string;
       readonly authenticationDigits: string;
     }
-  | { readonly type: 'connectionState'; readonly endpointId: string; readonly state: string }
+  | {
+      readonly type: 'connectionState';
+      readonly endpointId: string;
+      readonly state: 'connected' | 'disconnected' | 'failed';
+      readonly statusCode?: number;
+    }
   | { readonly type: 'textReceived'; readonly endpointId: string; readonly text: string };
 
-interface MeshNativeModuleApi {
+export interface NativeTransferUpdate {
+  readonly endpointId: string;
+  readonly payloadId: string;
+  readonly status: number;
+  readonly bytesTransferred: number;
+  readonly totalBytes: number;
+}
+
+export interface MeshNativeModuleApi {
+  addListener(
+    eventName: 'onMeshEvent',
+    listener: (event: NativeMeshEvent) => void,
+  ): EventSubscription;
+  addListener(
+    eventName: 'onTransferUpdate',
+    listener: (event: NativeTransferUpdate) => void,
+  ): EventSubscription;
+  platformStatus(): NativeMeshPlatformStatus;
+  getPermissionStatus(): NativeMeshPermissionStatus;
   startAdvertising(displayName: string, serviceId: string): Promise<void>;
   stopAdvertising(): Promise<void>;
   startDiscovery(serviceId: string): Promise<void>;
   stopDiscovery(): Promise<void>;
+  stopAll(): Promise<void>;
   requestConnection(endpointId: string, displayName: string): Promise<void>;
   acceptConnection(endpointId: string): Promise<void>;
   rejectConnection(endpointId: string): Promise<void>;

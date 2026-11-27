@@ -25,6 +25,8 @@ pnpm mobile:android
 
 Grant prompted nearby/location/Bluetooth permissions. Do not commit generated native directories. Use the M2 device plan before recording radio evidence.
 
+On both devices, open **Networking diagnostics**, grant the listed runtime permissions, set distinct display names, and start the physical radio test. Connect from one device, compare the authentication digits on both screens, and accept only when they match. Exchange synthetic test text in both directions. Never enter sensitive content: this PoC traffic is not production E2EE.
+
 ### GitHub-hosted build
 
 For hosts that cannot compile Android locally, run the manual `Android development build` workflow. It uses Ubuntu 24.04 x64 and JDK 17, runs Expo prebuild, executes `:app:assembleDebug`, and retains the resulting APK artifact for seven days. This proves only that the native project compiles; it does not satisfy emulator or physical-radio acceptance criteria.
@@ -32,6 +34,13 @@ For hosts that cannot compile Android locally, run the manual `Android developme
 ```bash
 gh workflow run android-build.yml
 gh run watch
+```
+
+Download a successful artifact, extract it, and install the APK from a host with ADB:
+
+```bash
+gh run download RUN_ID --name mesh-messenger-android-debug --dir ./mesh-messenger-android-debug
+adb install -r ./mesh-messenger-android-debug/app-debug.apk
 ```
 
 ## iOS

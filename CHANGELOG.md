@@ -22,3 +22,4 @@ All notable changes are recorded here. This project has no release yet.
 - Added coordinator-serialized private-channel/group-DM participant changes and conversation epoch advancement.
 - Restricted channel creation to owner/admin and added coordinator-serialized rename/terminal archive lifecycle.
 - Added an authorized bounded conversation-list projection with unread, archive, and local activity state.
+- Added Android-version-aware Nearby permission preflight, normalized native errors, bounded physical diagnostics logging, explicit authentication-digit acceptance, and two-device synthetic message controls.

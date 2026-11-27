@@ -5,7 +5,7 @@ Last updated: 2026-11-27 (Europe/Warsaw)
 ## Current position
 
 - Milestone: M2 Android source build validated; physical radio validation remains externally blocked
-- Active task: none; all 39 canonical tasks are either DONE (25) or BLOCKED (14)
+- Active task: M2-NET-003 — Android Nearby transport PoC permission/error/diagnostics hardening (25 DONE / 1 IN_PROGRESS / 13 BLOCKED)
 - Last completed engineering batch: GitHub publication and successful hosted Android debug APK build
 - Next: install the debug APK on at least two physical Google Play services devices and resume M2-NET-003 radio validation; independently resolve maintained-crypto prerequisites for M4-SEC-001/M4-STORE-001
 

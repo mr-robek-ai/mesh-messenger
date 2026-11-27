@@ -217,7 +217,7 @@
       "epic": "Native networking",
       "description": "Compile module and validate advertise/discover/explicit connect/duplex synthetic bytes.",
       "priority": "P0",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "dependencies": ["M1-INFRA-002", "M2-NET-001"],
       "implementationRequirements": [
         "Nearby 19.3.0 compatibility pin with P2P_CLUSTER",
