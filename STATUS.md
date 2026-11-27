@@ -7,7 +7,7 @@ Last updated: 2026-11-27 (Europe/Warsaw)
 - Milestone: M2 Android source build validated; physical radio validation remains externally blocked
 - Active task: M4-SEC-001 — isolated `mls-rs` Android feasibility spike (25 DONE / 1 IN_PROGRESS / 13 BLOCKED)
 - Last completed engineering batch: Android Nearby hardening and hosted APK build, followed by the M4 secure-messaging provider feasibility review
-- Next: validate debug-only JNI loading and byte-identical APK packaging in hosted CI, then add independent interoperability evidence; physical Nearby validation remains independently blocked
+- Next: validate debug-only JNI exports and APK packaging in hosted CI, then run the scalar self-test on a physical ARM64 Android device and add independent interoperability evidence; physical Nearby validation remains independently blocked
 
 ## Repository health
 

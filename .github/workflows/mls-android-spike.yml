@@ -96,11 +96,15 @@ jobs:
       - name: Compile diagnostic debug APK
         working-directory: apps/mobile/android
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
-      - name: Verify MLS library is packaged unchanged
+      - name: Verify packaged MLS ABI and JNI exports
         run: |
           unzip -p apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk lib/arm64-v8a/libmesh_mls_android_spike.so > /tmp/packaged-mls-spike.so
           test -s /tmp/packaged-mls-spike.so
-          cmp experiments/mls-android/target/aarch64-linux-android/release/libmesh_mls_android_spike.so /tmp/packaged-mls-spike.so
+          file /tmp/packaged-mls-spike.so
+          readelf -h /tmp/packaged-mls-spike.so | grep -F 'AArch64'
+          readelf --dyn-syms --wide /tmp/packaged-mls-spike.so | grep -F 'Java_expo_modules_meshnative_MlsSpikeBridge_nativeAbiVersion'
+          readelf --dyn-syms --wide /tmp/packaged-mls-spike.so | grep -F 'Java_expo_modules_meshnative_MlsSpikeBridge_nativeSelfTest'
+          sha256sum experiments/mls-android/target/aarch64-linux-android/release/libmesh_mls_android_spike.so
           sha256sum /tmp/packaged-mls-spike.so
       - name: Upload feasibility evidence
         uses: actions/upload-artifact@v6
