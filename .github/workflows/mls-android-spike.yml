@@ -6,7 +6,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/mls-android-spike.yml'
-      - 'experiments/mls-android/**'
+      - 'experiments/mls-android/Cargo.toml'
+      - 'experiments/mls-android/Cargo.lock'
+      - 'experiments/mls-android/mls-rs-upstream.Cargo.lock'
+      - 'experiments/mls-android/src/**'
 
 permissions:
   contents: read

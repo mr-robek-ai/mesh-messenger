@@ -532,7 +532,7 @@
       "completionEvidence": [
         "Official RFC and upstream implementation review recorded in docs/security/CRYPTOGRAPHY.md, docs/TECHNICAL_FEASIBILITY.md, and ADR-007",
         "mls-rs selected only as an experimental native spike candidate; no production dependency or security claim introduced",
-        "GitHub Actions run 46072791751 passed Rust formatting, Clippy, two project host tests, the pinned upstream RustCrypto provider vector suite, and Android ARM64/API 23 release cross-compilation",
+        "Locked GitHub Actions run 46073293458 passed Rust formatting, Clippy, two project host tests, the pinned upstream RustCrypto provider vector suite, and Android ARM64/API 23 release cross-compilation",
         "Cross-built 2,650,904-byte ELF SHA-256: 8130056a72b47b3acfb392afcd7b91b55bdba4289131e1e3a41dc0ac4f479979; both resolved dependency lockfiles are retained"
       ]
     },

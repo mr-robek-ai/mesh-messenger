@@ -21,7 +21,7 @@ The upstream project labels RustCrypto experimental and states that `mls-rs` has
 
 ## Current evidence
 
-[GitHub Actions run 46072791751](https://github.com/mr-robek-ai/mesh-messenger/actions/runs/46072791751) passed on 2026-11-27. It proved host formatting/Clippy, two project host tests, the pinned upstream RustCrypto provider vector suite, and an Android ARM64 API 23 release cross-build. The resulting ELF shared library is 2,650,904 bytes with SHA-256 `8130056a72b47b3acfb392afcd7b91b55bdba4289131e1e3a41dc0ac4f479979`.
+[GitHub Actions run 46073293458](https://github.com/mr-robek-ai/mesh-messenger/actions/runs/46073293458) passed on 2026-11-27 using only the committed lockfiles. It proved host formatting/Clippy, two project host tests, the pinned upstream RustCrypto provider vector suite, and an Android ARM64 API 23 release cross-build. The resulting ELF shared library is 2,650,904 bytes with SHA-256 `8130056a72b47b3acfb392afcd7b91b55bdba4289131e1e3a41dc0ac4f479979`.
 
 Both resolved lockfiles are committed. `Cargo.lock` has SHA-256 `0bbf10d4d9574eec8cf82654d1255e9d1a55065fec245bf44238e78ba093481e`; `mls-rs-upstream.Cargo.lock` has SHA-256 `c654438c58faeef2ccf4f622817005cecfb77825732ca8a44618d400c07d4cc7`.
 
