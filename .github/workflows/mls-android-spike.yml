@@ -56,7 +56,7 @@ jobs:
         run: cargo install cargo-ndk --version 4.1.2 --locked
       - name: Cross-compile Android ARM64 library
         working-directory: experiments/mls-android
-        run: cargo ndk -t arm64-v8a -p 23 build --release --locked
+        run: cargo ndk -t arm64-v8a -P 23 build --release --locked
       - name: Verify Android artifact
         run: |
           test -s experiments/mls-android/target/aarch64-linux-android/release/libmesh_mls_android_spike.so
