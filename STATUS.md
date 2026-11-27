@@ -30,7 +30,7 @@ Last updated: 2026-11-27 (Europe/Warsaw)
 - Hosted Android build: PASS. GitHub Actions run 46042952841 completed Expo prebuild, compiled the hardened Kotlin native module and debug app, and uploaded `mesh-messenger-android-debug` (artifact ID 15221528725, 93,509,394-byte ZIP, expires 2026-12-04T17:49:58Z).
 - iOS build: not attempted; Linux cannot run Xcode.
 - Physical-device radio tests: none.
-- MLS Android spike: PASS in locked GitHub Actions run 46073293458. Formatting, Clippy, two project host tests, the pinned upstream RustCrypto provider vector suite, and Android ARM64/API 23 release cross-compilation succeeded. Artifact `mls-android-spike-arm64` (ID 15233976522) expires 2026-12-04; the 2,650,904-byte `.so` SHA-256 is `8130056a72b47b3acfb392afcd7b91b55bdba4289131e1e3a41dc0ac4f479979`.
+- MLS Android spike: PASS in locked GitHub Actions run 46073611216. Formatting, Clippy, two project host tests, the pinned upstream RustCrypto provider vector suite, and Android ARM64/API 23 release cross-compilation succeeded. Artifact `mls-android-spike-arm64` (ID 15234186699) expires 2026-12-04; the 2,650,904-byte `.so` SHA-256 is `8130056a72b47b3acfb392afcd7b91b55bdba4289131e1e3a41dc0ac4f479979`.
 
 ## Known blockers and decisions
 

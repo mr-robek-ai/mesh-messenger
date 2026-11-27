@@ -42,4 +42,4 @@ Pinned Android arm64 compile, official vectors, restart/out-of-order/duplicate/i
 
 ## Validation evidence
 
-On 2026-11-27, locked hosted run 46073293458 passed an isolated RustCrypto-based group join/message flow, reordered delivery, in-process state write/reload, the pinned upstream provider vector suite, and Android ARM64/API 23 cross-compilation. The experimental ABI returns scalar diagnostic status only. The ADR remains **Proposed** because production provider selection, independent interoperability, runtime loading, real restart, secure persistence, and external review are unresolved.
+On 2026-11-27, locked hosted run 46073611216 passed an isolated RustCrypto-based group join/message flow, reordered delivery, in-process state write/reload, the pinned upstream provider vector suite, and Android ARM64/API 23 cross-compilation. The experimental ABI returns scalar diagnostic status only. The ADR remains **Proposed** because production provider selection, independent interoperability, runtime loading, real restart, secure persistence, and external review are unresolved.
