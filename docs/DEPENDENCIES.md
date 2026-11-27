@@ -12,10 +12,10 @@ Checked 2026-11-26. Exact versions are locked for reproducibility; upgrades requ
 | Expo Crypto                 |           58.0.9 | native secure random UUIDs; no messaging protocol implemented     |
 | Expo SecureStore            |           58.0.3 | small local profile metadata; future wrapped-key integration      |
 | Zustand                     |            5.1.0 | lightweight future view/application state only                    |
-| Google Play services Nearby |           19.5.1 | current official setup table; Android PoC                         |
+| Google Play services Nearby |           19.3.0 | Expo Kotlin 2.2 compatibility pin; Android PoC                    |
 | TypeScript                  |            5.9.3 | Expo-compatible stable chosen over TS 7 pending ecosystem support |
 | Vitest                      |           4.1.12 | deterministic tests; includes current security fixes              |
 | ESLint / typescript-eslint  | 10.15.0 / 8.74.0 | supported ESLint 10-compatible lint line                          |
 | pnpm                        |           12.4.2 | workspace/package lock                                            |
 
-Expo SQLite is not installed. SQLCipher requires config plugin + prebuild and runtime `cipher_version` verification. SecureStore is installed for small development-profile metadata, but no private identity key exists yet and native behavior is unvalidated. OpenMLS is proposed research, not a dependency.
+Expo SQLite is not installed. SQLCipher requires config plugin + prebuild and runtime `cipher_version` verification. SecureStore is installed for small development-profile metadata, but no private identity key exists yet and native behavior is unvalidated. OpenMLS is proposed research, not a dependency. Google's current Nearby 19.5.1 artifact uses Kotlin 2.4 metadata and failed under Expo SDK 58's Kotlin 2.2 compiler; hosted build 45906000024 validates the 19.3.0 pin.

@@ -220,7 +220,7 @@
       "status": "BLOCKED",
       "dependencies": ["M1-INFRA-002", "M2-NET-001"],
       "implementationRequirements": [
-        "Nearby 19.5.1 P2P_CLUSTER",
+        "Nearby 19.3.0 compatibility pin with P2P_CLUSTER",
         "Runtime permissions",
         "Compare authentication digits",
         "Normalize errors"
@@ -232,8 +232,12 @@
       "testingRequirements": ["Native build", "Physical-device plan"],
       "relevantFiles": ["modules/mesh-native/android/"],
       "securityConsiderations": ["Synthetic data only; no automatic unverified accept"],
-      "knownBlockers": ["No JDK, Android SDK, ADB, or physical devices on host"],
-      "completionEvidence": []
+      "knownBlockers": [
+        "No Android SDK, ADB, or physical devices on the local host; hosted compilation is available but radio validation requires at least two physical devices"
+      ],
+      "completionEvidence": [
+        "GitHub Actions run 45906000024 passed Expo prebuild, :app:assembleDebug, and APK artifact upload on commit 0509f6b"
+      ]
     },
     {
       "id": "M2-NET-004",

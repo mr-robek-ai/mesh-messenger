@@ -2,7 +2,7 @@
 
 ## Mission and stage
 
-Build a decentralized, local-first mobile messenger that works without mandatory internet, accounts, or a central server. Android is first; iOS interfaces stay compatible but iOS claims require Xcode and devices. Current stage is M1 foundation with M2 Android PoC source awaiting native build.
+Build a decentralized, local-first mobile messenger that works without mandatory internet, accounts, or a central server. Android is first; iOS interfaces stay compatible but iOS claims require Xcode and devices. Current stage is M2: the Android PoC compiles in GitHub Actions, while radio behavior awaits physical-device validation.
 
 ## Read order
 

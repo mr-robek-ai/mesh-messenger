@@ -1,6 +1,6 @@
 # Mesh Messenger
 
-Experimental, offline-first mobile messaging over nearby peer-to-peer transports. The repository currently contains an Expo/React Native shell, deterministic multi-peer transport simulator, versioned packet codec, and uncompiled Android Nearby Connections module source.
+Experimental, offline-first mobile messaging over nearby peer-to-peer transports. The repository currently contains an Expo/React Native shell, deterministic multi-peer transport simulator, versioned packet codec, and a GitHub-built Android Nearby Connections module.
 
 > Security status: **prototype only**. Authorization policy engines exist and are tested, but end-to-end encryption, production signatures, hardware-backed identity, durable encrypted storage, and production protocol review are not integrated. Never use this build for sensitive communication or emergency reliance.
 
@@ -30,6 +30,6 @@ gh run watch
 - Simulator discovery, connection, bidirectional bytes, loss, validation, and bounded A→B→C forwarding are covered by automated tests.
 - Domain/protocol tests cover membership and conversation authorization, join requests, discovery/invitation boundaries, synchronization, queues/retention, protected message/attachment envelopes, history/unread state, and channel/participant lifecycles.
 - Android Kotlin source implements Nearby advertising, discovery, explicit connection acceptance, authentication digits, and synthetic byte payloads using `P2P_CLUSTER`.
-- No Android build or radio test has run in this Linux environment because Java/Android tooling and devices are absent.
+- GitHub Actions run [45906000024](https://github.com/mr-robek-ai/mesh-messenger/actions/runs/45906000024) compiled and uploaded the debug APK. No physical-device radio test has run; this local Linux host has no Java/Android tooling or connected devices.
 
 Start with `AGENTS.md` and `STATUS.md`. No project license has been selected.

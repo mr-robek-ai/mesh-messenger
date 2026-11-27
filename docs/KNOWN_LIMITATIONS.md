@@ -1,6 +1,6 @@
 # Known limitations
 
-- Android Kotlin source is uncompiled; no Java/SDK/ADB exists on this host.
+- Android Kotlin source and the debug app compile on a GitHub-hosted x64 runner. No Java/SDK/ADB exists on this local host.
 - No physical radio, airplane mode, multi-device, lifecycle, or file-transfer test has run.
 - Swift Nearby transport is not implemented; iOS cannot be built on Linux.
 - UI identity is nonpersistent and noncryptographic; simulator is process-memory only.

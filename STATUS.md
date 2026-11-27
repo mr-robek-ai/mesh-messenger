@@ -1,21 +1,21 @@
 # Project status
 
-Last updated: 2026-11-26 (Europe/Warsaw)
+Last updated: 2026-11-27 (Europe/Warsaw)
 
 ## Current position
 
-- Milestone: cross-cutting pre-native implementation complete; M2 critical path is externally blocked
+- Milestone: M2 Android source build validated; physical radio validation remains externally blocked
 - Active task: none; all 39 canonical tasks are either DONE (25) or BLOCKED (14)
-- Last completed: M5-PROJECTION-001 authorized conversation-list projection
-- Next: resolve external Android tooling/hardware and maintained-crypto prerequisites, then resume M2-NET-003 → M4-SEC-001/M4-STORE-001 critical path
+- Last completed engineering batch: GitHub publication and successful hosted Android debug APK build
+- Next: install the debug APK on at least two physical Google Play services devices and resume M2-NET-003 radio validation; independently resolve maintained-crypto prerequisites for M4-SEC-001/M4-STORE-001
 
 ## Repository health
 
 - pnpm workspace, lockfile, CI, peer graph, and Expo 58 dependency compatibility are verified.
-- CI includes a manually triggered x64 Ubuntu Android debug build that uploads an APK artifact; its first remote run is pending.
+- CI includes a manually triggered x64 Ubuntu Android debug build that uploads an APK artifact; run 45906000024 passed on commit `0509f6b`.
 - Mobile shell includes persisted development-profile setup, honest workspace search, and clearly labeled simulated diagnostics.
 - Simulator covers deterministic discovery, connection, bidirectional bytes, link loss, duplicate delivery, and A-B-C forwarding.
-- Android module source targets Google Nearby Connections 19.5.1 and explicit authentication-code acceptance.
+- Android module source targets the Expo-compatible Google Nearby Connections 19.3.0 pin and explicit authentication-code acceptance.
 
 ## Validation truth
 
@@ -25,8 +25,8 @@ Last updated: 2026-11-26 (Europe/Warsaw)
 - Expo dependency check: PASS; public config resolved for Android/iOS/web.
 - Android Metro export: PASS for 1,156 modules with `--no-bytecode` to `/tmp`; Hermes bytecode is blocked because the host is aarch64 but Expo installed an x86-64 `hermesc`.
 - `pnpm audit --audit-level high`: PASS after the Vitest 4.1.12 update; one moderate transitive `minimatch` advisory remains through Expo `@expo/fingerprint`.
-- Missing: Java/JDK, Gradle, Android SDK, ADB, emulator command, connected devices.
-- Android build: not attempted; prerequisites absent.
+- Local host is missing Java/JDK, Gradle, Android SDK, ADB, emulator command, and connected devices.
+- Hosted Android build: PASS. GitHub Actions run 45906000024 completed Expo prebuild, compiled the Kotlin native module and debug app, and uploaded `mesh-messenger-android-debug` (artifact ID 15159136097, 93,501,399-byte ZIP, seven-day retention).
 - iOS build: not attempted; Linux cannot run Xcode.
 - Physical-device radio tests: none.
 
@@ -36,6 +36,6 @@ Last updated: 2026-11-26 (Europe/Warsaw)
 - MLS/OpenMLS mobile FFI and offline commit ordering are unresolved; do not implement production encryption ad hoc.
 - Nearby SDK collects usage analytics/device performance information according to Google documentation; privacy/product acceptability requires an owner decision and device verification.
 - Development identity IDs now use Expo Crypto UUIDv4 and profile metadata uses SecureStore, but no cryptographic identity key exists. Secure identity and native persistence validation remain M4.
-- Kotlin source is uncompiled and may require API adjustments discovered by the first Gradle build.
+- Nearby 19.5.1 cannot compile under Expo SDK 58 because its Kotlin 2.4 metadata is newer than Expo's Kotlin 2.2 compiler. The module is compatibility-pinned to Nearby 19.3.0; revisit the pin with a future Expo upgrade.
 - Mesh forwarding and bounded queue backpressure are process-memory simulation only; persistence, restart recovery, destination acknowledgements, and native multi-hop remain.
-- No canonical task remains unblocked. The next meaningful implementation batch requires JDK 17, Android SDK/ADB/Gradle, at least two physical Google Play services Android devices, and a maintained crypto candidate that can be compiled/tested in that environment.
+- No canonical task remains unblocked. The next M2 batch requires at least two physical Google Play services Android devices (plus ADB on the installation host); the M4 path requires a maintained crypto candidate that can be compiled and tested on Android.

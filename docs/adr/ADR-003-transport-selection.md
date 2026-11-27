@@ -8,7 +8,7 @@ The MVP needs offline discovery, multiple nearby peers, bytes, and files without
 
 ## Decision
 
-Spike Google Nearby Connections 19.5.1 with `P2P_CLUSTER`; always retain deterministic simulator and transport abstraction.
+Spike Google Nearby Connections with `P2P_CLUSTER`; always retain deterministic simulator and transport abstraction. Expo SDK 58 builds use Nearby 19.3.0 because the current 19.5.1 artifact requires a newer Kotlin metadata reader.
 
 ## Considered alternatives
 
