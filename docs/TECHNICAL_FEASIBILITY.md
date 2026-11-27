@@ -30,6 +30,8 @@ Unverified: real offline/airplane behavior, maximum simultaneous links, OEM comp
 
 Experimental result (2026-11-27): locked hosted run https://github.com/mr-robek-ai/mesh-messenger/actions/runs/46073611216 passed project host tests, the pinned upstream RustCrypto provider vector suite, and an Android ARM64/API 23 `cdylib` cross-build. The 2,650,904-byte ELF has SHA-256 `8130056a72b47b3acfb392afcd7b91b55bdba4289131e1e3a41dc0ac4f479979`. This proves compilation, not Android execution or production security.
 
+Packaging result (2026-11-28): hosted run https://github.com/mr-robek-ai/mesh-messenger/actions/runs/46078276327 compiled the Kotlin JNI bridge and complete debug APK. Inspection of the packaged stripped AArch64 ELF proved both scalar JNI exports remained present. Physical invocation was not performed.
+
 Unverified: production provider selection, AAR/Gradle packaging, Android runtime loading, Keystore-wrapped state, real process-restart safety, official/independent interoperability in the final wrapper, native memory behavior, and iOS integration. Production E2EE remains blocked until these are demonstrated.
 
 Conclusion: Android Nearby PoC is technically plausible but not validated. Production secure messaging remains contingent on physical transport experiments and a maintained mobile cryptographic implementation spike.

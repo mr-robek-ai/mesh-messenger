@@ -2,6 +2,8 @@
 
 No physical devices tested yet.
 
+The debug artifact from GitHub Actions run 46078276327 adds one required check on every ARM64 Android test device: open Diagnostics, run **Experimental MLS build probe**, and record ABI version 1 plus `passed` without crashes or secret/plaintext logs. This validates JNI loading only; it is not an E2EE claim.
+
 | Platform                              | Target coverage                          | Current evidence           |
 | ------------------------------------- | ---------------------------------------- | -------------------------- |
 | Android 10/11                         | legacy location permission, scoped files | BLOCKED                    |

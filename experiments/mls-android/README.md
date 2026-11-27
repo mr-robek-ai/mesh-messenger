@@ -25,6 +25,8 @@ The upstream project labels RustCrypto experimental and states that `mls-rs` has
 
 Both resolved lockfiles are committed. `Cargo.lock` has SHA-256 `0bbf10d4d9574eec8cf82654d1255e9d1a55065fec245bf44238e78ba093481e`; `mls-rs-upstream.Cargo.lock` has SHA-256 `c654438c58faeef2ccf4f622817005cecfb77825732ca8a44618d400c07d4cc7`.
 
+[Diagnostic APK run 46078276327](https://github.com/mr-robek-ai/mesh-messenger/actions/runs/46078276327) compiled the scalar JNI bridge and complete debug APK, then verified the packaged stripped AArch64 ELF retained both expected JNI symbols. This proves packaging, not physical loading or execution.
+
 ## Validation
 
 Run host tests where Rust is available:
