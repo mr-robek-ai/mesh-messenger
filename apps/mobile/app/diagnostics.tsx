@@ -5,6 +5,7 @@ import {
   type NativeMeshEvent,
   type NativeMeshPermissionStatus,
   type NativeMeshPlatformStatus,
+  type NativeMlsSpikeStatus,
 } from '@mesh/mesh-native';
 import { SimulatedNetwork, type TransportEvent } from '@mesh/networking';
 import { ManualClock } from '@mesh/testing';
@@ -68,6 +69,7 @@ export default function DiagnosticsScreen() {
   const [nativeEvents, setNativeEvents] = useState<string[]>([]);
   const [platformStatus, setPlatformStatus] = useState<NativeMeshPlatformStatus>();
   const [permissionStatus, setPermissionStatus] = useState<NativeMeshPermissionStatus>();
+  const [mlsSpikeStatus, setMlsSpikeStatus] = useState<NativeMlsSpikeStatus>();
   const [displayName, setDisplayName] = useState('Mesh test device');
   const [message, setMessage] = useState('offline hello');
   const [peers, setPeers] = useState<Record<string, string>>({});
@@ -192,6 +194,18 @@ export default function DiagnosticsScreen() {
       }
     });
 
+  const runMlsSpike = () =>
+    runNativeAction('MLS feasibility self-test', async () => {
+      const next = await getNativeMeshModule().getMlsSpikeStatus();
+      setMlsSpikeStatus(next);
+      if (next.selfTest !== 'passed') {
+        throw {
+          code: next.libraryAvailable ? 'E_MLS_SPIKE' : 'E_MLS_NOT_PACKAGED',
+          message: `Experimental MLS self-test status: ${next.selfTest}`,
+        };
+      }
+    });
+
   const startNative = () =>
     runNativeAction('Start radios', async () => {
       const module = getNativeMeshModule();
@@ -262,6 +276,35 @@ export default function DiagnosticsScreen() {
 
         {nativeSupported ? (
           <View style={styles.section}>
+            <View style={styles.verificationCard}>
+              <Text style={styles.sectionTitle}>Experimental MLS build probe</Text>
+              <Text style={styles.detail}>
+                Diagnostic code only. Passing this test does not enable secure messaging or validate
+                production key storage.
+              </Text>
+              <View style={styles.row}>
+                <Text style={styles.statusLabel}>Self-test</Text>
+                <Text style={mlsSpikeStatus?.selfTest === 'passed' ? styles.ready : styles.blocked}>
+                  {mlsSpikeStatus?.selfTest ?? 'not run'}
+                  {mlsSpikeStatus?.abiVersion === undefined
+                    ? ''
+                    : ` · ABI ${mlsSpikeStatus.abiVersion}`}
+                </Text>
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                disabled={nativeBusy}
+                onPress={() => void runMlsSpike()}
+                style={({ pressed }) => [
+                  styles.secondaryButton,
+                  nativeBusy && styles.disabled,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <Text style={styles.secondaryButtonText}>Run experimental MLS self-test</Text>
+              </Pressable>
+            </View>
+
             <View style={styles.row}>
               <Text style={styles.statusLabel}>Android permissions</Text>
               <Text style={permissionStatus?.granted === true ? styles.ready : styles.blocked}>

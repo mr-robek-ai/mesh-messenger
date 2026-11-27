@@ -10,6 +10,13 @@ on:
       - 'experiments/mls-android/Cargo.lock'
       - 'experiments/mls-android/mls-rs-upstream.Cargo.lock'
       - 'experiments/mls-android/src/**'
+      - 'modules/mesh-native/android/**'
+      - 'modules/mesh-native/src/**'
+      - 'apps/mobile/app/diagnostics.tsx'
+      - 'apps/mobile/app.config.ts'
+      - 'apps/mobile/package.json'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
 
 permissions:
   contents: read
@@ -20,6 +27,9 @@ jobs:
     timeout-minutes: 45
     env:
       CARGO_TERM_COLOR: always
+      CI: true
+      EXPO_NO_TELEMETRY: 1
+      GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false
       MLS_RS_TAG: '0.58.0'
       MLS_RS_COMMIT: '67fc7e2efbb96188bca9fd67c8a45699c7d71de7'
     steps:
@@ -64,6 +74,34 @@ jobs:
         run: |
           test -s experiments/mls-android/target/aarch64-linux-android/release/libmesh_mls_android_spike.so
           file experiments/mls-android/target/aarch64-linux-android/release/libmesh_mls_android_spike.so
+      - name: Stage MLS library for debug Android only
+        run: |
+          mkdir -p modules/mesh-native/android/src/debug/jniLibs/arm64-v8a
+          cp experiments/mls-android/target/aarch64-linux-android/release/libmesh_mls_android_spike.so modules/mesh-native/android/src/debug/jniLibs/arm64-v8a/
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.4.2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.21.0
+          cache: pnpm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Generate Android project
+        run: pnpm --filter @mesh/mobile exec expo prebuild --platform android --clean
+      - name: Compile diagnostic debug APK
+        working-directory: apps/mobile/android
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+      - name: Verify MLS library is packaged unchanged
+        run: |
+          unzip -p apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk lib/arm64-v8a/libmesh_mls_android_spike.so > /tmp/packaged-mls-spike.so
+          test -s /tmp/packaged-mls-spike.so
+          cmp experiments/mls-android/target/aarch64-linux-android/release/libmesh_mls_android_spike.so /tmp/packaged-mls-spike.so
+          sha256sum /tmp/packaged-mls-spike.so
       - name: Upload feasibility evidence
         uses: actions/upload-artifact@v6
         with:
@@ -72,5 +110,6 @@ jobs:
             experiments/mls-android/Cargo.lock
             experiments/mls-android/mls-rs-upstream.Cargo.lock
             experiments/mls-android/target/aarch64-linux-android/release/libmesh_mls_android_spike.so
+            apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7

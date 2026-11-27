@@ -5,6 +5,7 @@
 //! serialized group state, or provider object can cross the boundary.
 
 use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::ffi::c_void;
 
 use mls_rs::{
     client_builder::MlsConfig,
@@ -127,6 +128,26 @@ pub extern "C" fn mesh_mls_spike_self_test() -> i32 {
     }
 }
 
+/// JNI alias used only by the debug Android diagnostics bridge.
+#[allow(non_snake_case)]
+#[no_mangle]
+pub extern "system" fn Java_expo_modules_meshnative_MlsSpikeBridge_nativeAbiVersion(
+    _environment: *mut c_void,
+    _class: *mut c_void,
+) -> i32 {
+    mesh_mls_spike_abi_version() as i32
+}
+
+/// JNI alias used only by the debug Android diagnostics bridge.
+#[allow(non_snake_case)]
+#[no_mangle]
+pub extern "system" fn Java_expo_modules_meshnative_MlsSpikeBridge_nativeSelfTest(
+    _environment: *mut c_void,
+    _class: *mut c_void,
+) -> i32 {
+    mesh_mls_spike_self_test()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -140,5 +161,19 @@ mod tests {
     fn exported_boundary_returns_only_stable_scalar_values() {
         assert_eq!(mesh_mls_spike_abi_version(), 1);
         assert_eq!(mesh_mls_spike_self_test(), STATUS_OK);
+        assert_eq!(
+            Java_expo_modules_meshnative_MlsSpikeBridge_nativeAbiVersion(
+                std::ptr::null_mut(),
+                std::ptr::null_mut(),
+            ),
+            1,
+        );
+        assert_eq!(
+            Java_expo_modules_meshnative_MlsSpikeBridge_nativeSelfTest(
+                std::ptr::null_mut(),
+                std::ptr::null_mut(),
+            ),
+            STATUS_OK,
+        );
     }
 }

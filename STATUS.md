@@ -7,7 +7,7 @@ Last updated: 2026-11-27 (Europe/Warsaw)
 - Milestone: M2 Android source build validated; physical radio validation remains externally blocked
 - Active task: M4-SEC-001 — isolated `mls-rs` Android feasibility spike (25 DONE / 1 IN_PROGRESS / 13 BLOCKED)
 - Last completed engineering batch: Android Nearby hardening and hosted APK build, followed by the M4 secure-messaging provider feasibility review
-- Next: design Android runtime loading/AAR packaging for the scalar-only diagnostic boundary and add independent interoperability evidence; physical Nearby validation remains independently blocked
+- Next: validate debug-only JNI loading and byte-identical APK packaging in hosted CI, then add independent interoperability evidence; physical Nearby validation remains independently blocked
 
 ## Repository health
 
@@ -17,6 +17,7 @@ Last updated: 2026-11-27 (Europe/Warsaw)
 - Simulator covers deterministic discovery, connection, bidirectional bytes, link loss, duplicate delivery, and A-B-C forwarding.
 - Android module source targets the Expo-compatible Google Nearby Connections 19.3.0 pin and explicit authentication-code acceptance.
 - An isolated, non-production `experiments/mls-android` crate now exercises group join, reordered delivery, and in-process state reload without exposing secrets across its deliberately tiny C ABI. It is not linked into the app.
+- Source for a debug-only scalar JNI bridge and explicit diagnostics button is prepared. The `.so` remains absent from ordinary/release source sets and will be injected only by the MLS diagnostic workflow.
 
 ## Validation truth
 

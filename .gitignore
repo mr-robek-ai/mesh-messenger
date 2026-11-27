@@ -15,4 +15,5 @@ coverage/
 *.tsbuildinfo
 *.log
 experiments/**/target/
+modules/mesh-native/android/src/debug/jniLibs/
 .DS_Store

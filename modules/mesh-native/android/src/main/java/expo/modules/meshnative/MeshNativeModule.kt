@@ -194,6 +194,10 @@ class MeshNativeModule : Module() {
       permissionStatus()
     }
 
+    AsyncFunction("getMlsSpikeStatus") { promise: Promise ->
+      promise.resolve(MlsSpikeBridge.status())
+    }
+
     AsyncFunction("startAdvertising") { displayName: String, serviceId: String, promise: Promise ->
       if (!validDisplayName(displayName)) {
         promise.reject("E_INVALID_NAME", "Display name must contain 1-64 characters", null)

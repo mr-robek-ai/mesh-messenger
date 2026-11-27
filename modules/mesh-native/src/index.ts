@@ -12,6 +12,21 @@ export interface NativeMeshPermissionStatus {
   readonly missing: readonly string[];
 }
 
+export type NativeMlsSelfTestStatus =
+  | 'not-packaged'
+  | 'passed'
+  | 'protocol-error'
+  | 'panic'
+  | 'abi-mismatch'
+  | 'native-error';
+
+export interface NativeMlsSpikeStatus {
+  readonly experimental: true;
+  readonly libraryAvailable: boolean;
+  readonly abiVersion?: number;
+  readonly selfTest: NativeMlsSelfTestStatus;
+}
+
 export type NativeMeshEvent =
   | { readonly type: 'peerFound'; readonly endpointId: string; readonly displayName: string }
   | { readonly type: 'peerLost'; readonly endpointId: string }
@@ -48,6 +63,7 @@ export interface MeshNativeModuleApi {
   ): EventSubscription;
   platformStatus(): NativeMeshPlatformStatus;
   getPermissionStatus(): NativeMeshPermissionStatus;
+  getMlsSpikeStatus(): Promise<NativeMlsSpikeStatus>;
   startAdvertising(displayName: string, serviceId: string): Promise<void>;
   stopAdvertising(): Promise<void>;
   startDiscovery(serviceId: string): Promise<void>;
