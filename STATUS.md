@@ -7,7 +7,7 @@ Last updated: 2026-11-27 (Europe/Warsaw)
 - Milestone: M2 Android source build validated; physical radio validation remains externally blocked
 - Active task: M4-SEC-001 — isolated `mls-rs` Android feasibility spike (25 DONE / 1 IN_PROGRESS / 13 BLOCKED)
 - Last completed engineering batch: Android Nearby hardening and hosted APK build, followed by the M4 secure-messaging provider feasibility review
-- Next: validate the isolated RustCrypto MLS flow and Android ARM64 cross-build in GitHub Actions, then preserve its lockfile/evidence; physical Nearby validation remains independently blocked
+- Next: rerun the MLS workflow against the committed lockfiles, then add Android runtime loading/AAR packaging and independent interoperability evidence; physical Nearby validation remains independently blocked
 
 ## Repository health
 
@@ -30,7 +30,7 @@ Last updated: 2026-11-27 (Europe/Warsaw)
 - Hosted Android build: PASS. GitHub Actions run 46042952841 completed Expo prebuild, compiled the hardened Kotlin native module and debug app, and uploaded `mesh-messenger-android-debug` (artifact ID 15221528725, 93,509,394-byte ZIP, expires 2026-12-04T17:49:58Z).
 - iOS build: not attempted; Linux cannot run Xcode.
 - Physical-device radio tests: none.
-- MLS Android spike: source/workflow prepared; Rust tests, provider vectors, and Android ARM64 cross-build are awaiting hosted execution because this machine has no Rust toolchain.
+- MLS Android spike: PASS in GitHub Actions run 46072791751. Formatting, Clippy, two project host tests, the pinned upstream RustCrypto provider vector suite, and Android ARM64/API 23 release cross-compilation succeeded. Artifact `mls-android-spike-arm64` (ID 15233980885) expires 2026-12-04; the 2,650,904-byte `.so` SHA-256 is `8130056a72b47b3acfb392afcd7b91b55bdba4289131e1e3a41dc0ac4f479979`.
 
 ## Known blockers and decisions
 

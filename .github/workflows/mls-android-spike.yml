@@ -29,9 +29,9 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: experiments/mls-android
-      - name: Generate dependency lock
+      - name: Verify locked dependency resolution
         working-directory: experiments/mls-android
-        run: cargo generate-lockfile
+        run: cargo metadata --locked --no-deps > /dev/null
       - name: Check formatting
         working-directory: experiments/mls-android
         run: cargo fmt --check

@@ -30,6 +30,8 @@ No cryptographic dependency is added to production code until a native-only `mls
 
 The upstream UniFFI wrapper is evidence that Kotlin/Swift bindings are possible, not an acceptable production boundary. The initial `experiments/mls-android` crate therefore exposes only scalar diagnostic status through a C ABI and uses the upstream-experimental RustCrypto provider solely to prove cross-compilation. A later production integration needs a reviewed provider plus a narrower native API using opaque handles and platform-protected wrapping keys.
 
+Hosted run 46072791751 passed the isolated group flow, reordered delivery, in-process state write/reload, the pinned upstream RustCrypto provider vector suite, and Android ARM64/API 23 cross-compilation. This satisfies the first compile feasibility question only. It does not satisfy independent interoperability, real process restart, secure storage, runtime loading, third-party audit, or production-provider requirements.
+
 ## Pairwise messaging
 
 Pairwise messaging still requires a maintained implementation of asynchronous establishment plus ratcheting. It must not be implemented by copying PQXDH/X3DH or Double Ratchet primitives into application code. The MLS spike does not automatically satisfy direct-message requirements; whether one-to-one MLS groups or a separately maintained pairwise protocol best fits offline delivery remains unresolved.

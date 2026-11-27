@@ -526,12 +526,14 @@
       "relevantFiles": ["packages/crypto/", "docs/security/CRYPTOGRAPHY.md"],
       "securityConsiderations": ["No prototype labeled secure"],
       "knownBlockers": [
-        "No upstream-supported audited mobile artifact route: mls-rs UniFFI is experimental and OpenSSL-bound; OpenMLS mobile targets are unsupported/build-only; libsignal external use is unsupported",
-        "Android Rust packaging, opaque native key handling, official vectors, restart safety, and interoperability are unproven; iOS validation is deferred to M8"
+        "No upstream-supported audited mobile artifact route or accepted production provider: the cross-compiled RustCrypto provider is explicitly experimental; OpenMLS mobile targets are unsupported/build-only; libsignal external use is unsupported",
+        "Android runtime/AAR packaging, opaque durable key handling, independent interoperability, real restart safety, and physical execution are unproven; iOS validation is deferred to M8"
       ],
       "completionEvidence": [
         "Official RFC and upstream implementation review recorded in docs/security/CRYPTOGRAPHY.md, docs/TECHNICAL_FEASIBILITY.md, and ADR-007",
-        "mls-rs selected only as an experimental native spike candidate; no production dependency or security claim introduced"
+        "mls-rs selected only as an experimental native spike candidate; no production dependency or security claim introduced",
+        "GitHub Actions run 46072791751 passed Rust formatting, Clippy, two project host tests, the pinned upstream RustCrypto provider vector suite, and Android ARM64/API 23 release cross-compilation",
+        "Cross-built 2,650,904-byte ELF SHA-256: 8130056a72b47b3acfb392afcd7b91b55bdba4289131e1e3a41dc0ac4f479979; both resolved dependency lockfiles are retained"
       ]
     },
     {

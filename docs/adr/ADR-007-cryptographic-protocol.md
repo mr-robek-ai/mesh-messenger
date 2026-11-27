@@ -39,3 +39,7 @@ Production messaging remains blocked until the M4 spike compiles on Android, pas
 ## Validation requirements
 
 Pinned Android arm64 compile, official vectors, restart/out-of-order/duplicate/interoperability tests, atomic encrypted persistence, opaque native key handling, dependency review, and external security review. iOS compilation remains an M8 requirement. Update status only with evidence.
+
+## Validation evidence
+
+On 2026-11-27, hosted run 46072791751 passed an isolated RustCrypto-based group join/message flow, reordered delivery, in-process state write/reload, the pinned upstream provider vector suite, and Android ARM64/API 23 cross-compilation. The experimental ABI returns scalar diagnostic status only. The ADR remains **Proposed** because production provider selection, independent interoperability, runtime loading, real restart, secure persistence, and external review are unresolved.
